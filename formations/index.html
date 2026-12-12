@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GVT Enemy Formations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe6cf; --paper2:#e6dbbd; --card:#fbf6e8; --ink:#2a2a1c; --dim:#6b6650; --line:#cdbf98;
+  --green:#4f6b2c; --green-d:#36491d; --green-l:#dfe8c9; --tan:#b48a4a; --tan-l:#f2e3c4; --red:#a23b2a;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; color-scheme:light dark;
+  --shadow:0 1px 0 rgba(60,50,20,.08),0 6px 18px -10px rgba(60,50,20,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#1b1d14; --paper2:#22251a; --card:#272a1e; --ink:#ece6d2; --dim:#a7a088; --line:#3d4130;
+    --green:#8fb35a; --green-d:#b5d47f; --green-l:#2f3a1f; --tan:#d6ad6a; --tan-l:#3a3121; --red:#e07b67;
+    --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.8); color-scheme:dark;
+  }
+  :root:not([data-theme="light"]) .top{background:#2b3519}
+}
+:root[data-theme="dark"]{
+  --paper:#1b1d14; --paper2:#22251a; --card:#272a1e; --ink:#ece6d2; --dim:#a7a088; --line:#3d4130;
+  --green:#8fb35a; --green-d:#b5d47f; --green-l:#2f3a1f; --tan:#d6ad6a; --tan-l:#3a3121; --red:#e07b67;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.8); color-scheme:dark;
+}
+:root[data-theme="dark"] .top{background:#2b3519}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--green)}
+.top{background:var(--green-d);color:#f4efdc;border-bottom:4px solid var(--tan)}
+.top-in{max-width:860px;margin:0 auto;padding:22px 16px 18px}
+.top small{font:600 11px/1 var(--mono);letter-spacing:.18em;opacity:.75;text-transform:uppercase}
+h1{font:400 34px/1.05 "Black Ops One",Archivo,sans-serif;margin:6px 0 8px;letter-spacing:.02em}
+.top p{margin:0;opacity:.9;max-width:64ch}
+.top .go{display:inline-block;margin-top:14px;background:var(--tan);color:#2a2112;font-weight:800;text-decoration:none;padding:9px 14px;border-radius:10px}
+main{max-width:860px;margin:0 auto;padding:18px 16px 80px}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:22px}
+nav.toc b{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+nav.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
+@media (max-width:600px){nav.toc ol{columns:1}}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px 14px;box-shadow:var(--shadow);margin-bottom:18px;scroll-margin-top:12px}
+h2{font:400 23px/1.15 "Black Ops One",Archivo,sans-serif;color:var(--green-d);margin:16px 0 8px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-top:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-top:0}
+td:first-child{font-weight:700;white-space:nowrap}
+@media (max-width:600px){td:first-child{white-space:normal}}
+code{font:13px var(--mono);background:var(--paper2);padding:1px 5px;border-radius:5px;word-break:break-all}
+.warn{background:var(--tan-l);border-radius:8px;padding:8px 12px}
+.bad{color:var(--red);font-weight:700}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-size:13px}
+</style>
+<style>
+:root{--dot:#c9a46a;--dotk:#5c4422;--lead:#8a6a25;--grid:rgba(60,50,20,.10);--box:#a77a3f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dot:#d9b67a;--dotk:#2a1f0e;--lead:#f0c25a;--grid:rgba(255,255,240,.07);--box:#8a6a3a}}
+:root[data-theme="dark"]{--dot:#d9b67a;--dotk:#2a1f0e;--lead:#f0c25a;--grid:rgba(255,255,240,.07);--box:#8a6a3a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;box-shadow:var(--shadow);min-width:0}
+.card h3{font:400 20px/1.1 "Black Ops One",Archivo,sans-serif;color:var(--green-d);margin:2px 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h3 code{font-size:11.5px;font-family:var(--mono);color:var(--dim);background:none;padding:0}
+.card p{font-size:14.5px;margin:6px 0}
+.fig{background:var(--paper2);border-radius:10px;margin:8px 0;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--dim)}
+.ctl label{display:flex;gap:6px;align-items:center}
+.ctl input[type=range]{width:130px;accent-color:var(--green)}
+.ctl output{font:600 13px var(--mono);color:var(--ink);min-width:2ch}
+.facts{font:12.5px/1.45 var(--mono);color:var(--dim);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.tag{display:inline-block;font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--green-l);color:var(--green-d)}
+.tag.no{background:var(--tan-l);color:var(--tan)}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <small>Green vs. Tan · level tester reference</small>
+  <h1>Enemy Formations</h1>
+  <p>What every formation in the tester's dropdown should look like when the tan army marches in. Each diagram is drawn from the game's own seat math, so spacing is exact. Use the slider to match the count on the group you are testing, then compare it with what you see on the field.</p>
+  <a class="go" href="https://skypilot82.github.io/lt-b43d026d0e3499b8/">Open the level tester →</a>
+  &nbsp; <a class="go" style="background:transparent;color:#f4efdc;border:2px solid var(--tan)" href="../">Tester guide →</a>
+</div></header>
+<main>
+<nav class="toc"><b>On this page</b><ol>
+  <li><a href="#read">How to read the diagrams</a></li>
+  <li><a href="#shapes">The marching shapes</a></li>
+  <li><a href="#loose">Shapes with no fixed layout</a></li>
+  <li><a href="#normal">What is normal in play</a></li>
+  <li><a href="#report">Reporting a formation that looks wrong</a></li>
+</ol></nav>
+
+<section id="read">
+<h2>How to read the diagrams</h2>
+<p>The tan army enters on the right and marches <b>left</b>, toward your toy box. In every diagram the <b>front of the formation faces left</b>, the same way you see it in the game.</p>
+<div class="legend">
+  <span><svg width="18" height="18" viewBox="-9 -9 18 18"><circle r="7" fill="var(--dot)" stroke="var(--dotk)" stroke-width="1.5"/></svg> one soldier of the group's unit</span>
+  <span><svg width="18" height="18" viewBox="-9 -9 18 18"><circle r="7" fill="var(--lead)" stroke="var(--dotk)" stroke-width="1.5"/></svg> the lead (wedge tank, vee point)</span>
+  <span><svg width="18" height="18" viewBox="-9 -9 18 18"><path d="M0-7 2-2 7-2 3 1 4.5 6.5 0 3.3-4.5 6.5-3 1-7-2-2-2Z" fill="var(--red)"/></svg> officer</span>
+  <span><svg width="18" height="18" viewBox="-9 -9 18 18"><circle r="6" fill="none" stroke="var(--green)" stroke-width="2"/><path d="M0-6V-9" stroke="var(--green)" stroke-width="2"/></svg> radioman</span>
+  <span><svg width="30" height="12" viewBox="0 0 30 12"><path d="M2 6H28" stroke="var(--grid)" stroke-width="10"/></svg> background grid = 40 game pixels</span>
+</div>
+<p>For scale, a soldier sprite is about 50 game pixels wide, and the whole field is about 1,240 wide by 530 tall. Officers always march at the back, 48 pixels behind the rearmost man; a radioman stands beside the officer.</p>
+</section>
+
+<section id="shapes" style="background:none;border:0;box-shadow:none;padding:0">
+<h2 style="margin-left:4px">The marching shapes</h2>
+<div class="grid" id="cards"></div>
+</section>
+
+<section id="loose">
+<h2>Shapes with no fixed layout</h2>
+<ul>
+  <li><b>Guerrilla (scattered).</b> Every man enters on his own at a random spot along the chosen edge, then moves in short dashes and dives. There is no shape to hold. Crawlers use it most.</li>
+  <li><b>Solo (spread out).</b> Same random entry, one man at a time, but each walks normally on his own. Snipers, jeeps and lone vehicles use it.</li>
+  <li><b>Spout.</b> Drops men at fixed points that only the game's own set pieces define. On a group you add in the tester it spawns <b>nobody</b>, so avoid it.</li>
+  <li><b>Boss &amp; special.</b> These belong to one boss or one set piece. On any other level most of them march as a plain column, and some do nothing.</li>
+</ul>
+</section>
+
+<section id="normal">
+<h2>What is normal in play</h2>
+<ul>
+  <li><b>Where they enter is random within a band.</b> "Right" enters anywhere from about a quarter to three quarters of the way down the edge. "Right top" and "Right bottom" use the upper and lower bands.</li>
+  <li><b>Redcoat rows stop to fire.</b> Every 3.2 seconds the block halts for about a second, presents, and fires one volley together. That pause is on purpose.</li>
+  <li><b>Formations dissolve on purpose.</b> A block breaks into free men when it gets within about 115 pixels of its target, when it reaches a river crossing or a canyon wall, or if it is stuck for 2.5 seconds. After that, loose movement is expected.</li>
+  <li><b>The field's top and bottom edges squeeze tall shapes.</b> Men cannot walk off the field, so a tall line or crescent that enters near an edge has its outer men pressed in until it moves toward the middle.</li>
+  <li><b>Passing their own toy box.</b> The tan toy box stands in the enemies' entry lane and is solid. With the formation fix that is being tested now, the files that overlap the box part above and below it and close back up just after it, while the rest of the block keeps its shape. Without the fix, men peel off around the box one by one and the whole block tilts, which is the "breaking formation" Wyatt noticed on redcoat rows.</li>
+</ul>
+</section>
+
+<section id="report">
+<h2>Reporting a formation that looks wrong</h2>
+<p>Say which level, which wave and which group (the Waves panel lists them), the formation and count, the entry side, and what you saw versus this page. A screenshot or a short clip helps most. Note whether it happened right at the entry, while passing the tan toy box, or later in the march.</p>
+</section>
+</main>
+<footer>Green vs. Tan · enemy formation reference · drawn from client v37.92 seat math · December 12, 2026</footer>
+<script>
+(function(){
+const F=[
+ {id:'column',name:'Column',n:[2,14,6],off:1,
+  seats:n=>{const L=[];for(let i=0;i<n;i++)L.push([-i*36,0]);return L;},
+  facts:n=>'single file · 36 px nose to tail · '+((n-1)*36)+' px long',
+  text:'Single file, one man behind the other. The default for most groups, and what most special formations fall back to.'},
+ {id:'line',name:'Line',n:[2,14,7],off:1,
+  seats:n=>{const L=[];for(let i=0;i<n;i++)L.push([0,(i-(n-1)/2)*42]);return L;},
+  facts:n=>'one rank · 42 px apart · '+((n-1)*42)+' px wide',
+  text:'Everyone side by side in one rank, facing your toy box. Wide lines get squeezed at the field\'s top and bottom edges.'},
+ {id:'push',name:'Push (2 deep)',n:[2,16,8],off:1,
+  seats:n=>{const L=[];for(let i=0;i<n;i++)L.push([-(i%2)*34,(i-(n-1)/2)*38]);return L;},
+  facts:n=>'zig-zag rank · 38 px across · every other man 34 px back',
+  text:'A single wide rank with every second man stepped back half a pace, so it reads as a saw-tooth line two deep.'},
+ {id:'redcoat',name:'Redcoat rows',n:[2,16,10],off:1,offOn:1,
+  seats:n=>{const L=[],c=Math.ceil(n/2);for(let i=0;i<n;i++){const r=i%2,k=(i/2)|0;L.push([-r*42,(k-(c-1)/2)*38]);}return L;},
+  facts:n=>'two ranks · 38 px across · ranks 42 px apart · '+Math.ceil(n/2)+' files',
+  text:'Two tight ranks marching shoulder to shoulder, the front rank directly ahead of the back rank. They halt every few seconds to fire a volley together. The campaign always sends them with an officer.'},
+ {id:'wedge',name:'Wedge',n:[0,12,6],lead:1,label:'Rifle escort',
+  seats:n=>{const L=[[0,0]];for(let k=1;k<=n;k++){const r=Math.ceil(k/2);L.push([-42*r,(k%2?1:-1)*38*r]);}return L;},
+  facts:n=>'ONE lead unit (the count is ignored) + '+n+' riflemen fanning back 42 px per row',
+  text:'Made for tanks: one vehicle at the point and its rifle escort spreading back in a V behind it. The group\'s count does not add more tanks. The escort comes from the game\'s own group, so a wedge you add in the tester is a lone vehicle.'},
+ {id:'vee',name:'Vee',n:[2,15,7],off:1,lead:1,
+  seats:n=>{const L=[[0,0]];for(let i=1;i<n;i++){const g=Math.ceil(i/2),s=(i%2?1:-1),r=Math.floor((g-1)/5)%7,t=((g-1)%5)+1;L.push([-40*t-20*r,s*(34*t-8*r)]);}return L;},
+  facts:n=>'point man + two arms · each step 40 px back, 34 px out',
+  text:'One man at the point and two arms trailing back like a flock of geese. Past five men per arm, a second, tighter V starts inside the first.'},
+ {id:'crescent',name:'Crescent',n:[3,18,9],off:1,
+  seats:n=>{const L=[];for(let i=0;i<n;i++){const ring=Math.floor(i/9),j=i%9,nr=Math.max(1,Math.min(9,n-ring*9)),a=nr>1?(j/(nr-1)-0.5)*2.4:0,R=118+56*(ring%3);L.push([-R*(1-Math.cos(a)),R*Math.sin(a)]);}return L;},
+  facts:n=>'arc of up to 9 · middle forward, horns back · 2nd ring 56 px wider',
+  text:'A curved arc that bulges toward you in the middle, with its two horns trailing back. Beyond nine men a second, wider ring forms behind the first.'},
+ {id:'pincer',name:'Pincer (both flanks)',n:[2,16,10],off:1,pincer:1,
+  seats:n=>{const h=Math.ceil(n/2),L=[];for(let i=0;i<h;i++)L.push([-i*36,135]);for(let i=0;i<n-h;i++)L.push([-i*36,-135]);return L;},
+  facts:n=>'split in two columns · '+Math.ceil(n/2)+' top, '+(n-Math.ceil(n/2))+' bottom · officer rides the top one',
+  text:'The group splits in half: one column enters from the upper right and one from the lower right, so they close on you from both flanks. The gap between them varies with the random entry points.'},
+ {id:'convoy',name:'Convoy',n:[1,12,4],esc:[0,20,8],off:1,lead:1,
+  seats:(n,e)=>{const L=[];for(let i=0;i<n;i++){const s=i%20,c=s%4,ln=Math.floor(s/4);L.push([-95*c,[0,130,-130,240,-240][ln],1]);}for(let k=0;k<e;k++){const sd=(k%2?1:-1),ix=Math.floor(k/2)%50,c=ix%5,rk=Math.floor(ix/5)%5,ly=Math.floor(ix/25);L.push([-60*c-25-55*ly,sd*(50+42*rk)]);}return L;},
+  facts:(n,e)=>'vehicles 95 px apart in lanes of 4 · lanes 130 px apart · '+e+' riflemen in blocks on both sides',
+  text:'Built for vehicles: they roll in wide lanes, up to four per lane, with rifle escorts marching in blocks on either side of the lead lane.'},
+ {id:'creep',name:'Creep',n:[3,36,18],off:1,
+  seats:n=>{const L=[];for(let i=0;i<n;i++){const c=i%9,r=Math.floor(i/9)%8;L.push([-40*r,(c-4)*44]);}return L;},
+  facts:n=>'block 9 across · 44 px apart · rows 40 px back · '+Math.ceil(n/9)+' row'+(Math.ceil(n/9)>1?'s':''),
+  text:'A wide block nine men across, row after row. A short last row fills from the bottom up, so it is not centred.'}
+];
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function draw(svg,spec,n,e,off,rad){
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  let S=spec.seats(n,e).map(s=>({fx:s[0],fy:s[1],veh:s[2]}));
+  if(spec.lead && S.length){ S[0].lead=1; if(spec.id==='wedge') S[0].veh=1; }
+  if(spec.pincer){ const tops=S.filter(s=>s.fy>0); const rear=Math.min(...tops.map(s=>s.fx)); if(off) S.push({fx:rear-48,fy:135,off:1}); if(rad) S.push({fx:rear-48,fy:135+38,rad:1}); }
+  else if(S.length){ const rear=Math.min(...S.map(s=>s.fx)); if(off) S.push({fx:rear-48,fy:0,off:1}); if(rad) S.push({fx:rear-48,fy:38,rad:1}); }
+  const P=S.map(s=>({x:-s.fx,y:-s.fy,s}));
+  const xs=P.map(p=>p.x), ys=P.map(p=>p.y); const pad=46;
+  let x0=Math.min(...xs)-pad-40, x1=Math.max(...xs)+pad, y0=Math.min(...ys)-pad, y1=Math.max(...ys)+pad;
+  const minW=360,minH=200; if(x1-x0<minW){const c=(x0+x1)/2;x0=c-minW/2;x1=c+minW/2;} if(y1-y0<minH){const c=(y0+y1)/2;y0=c-minH/2;y1=c+minH/2;}
+  svg.setAttribute('viewBox',[x0,y0,x1-x0,y1-y0].join(' '));
+  const g=el('g',{},svg);
+  for(let x=Math.ceil(x0/40)*40;x<=x1;x+=40) el('line',{x1:x,y1:y0,x2:x,y2:y1,stroke:'var(--grid)','stroke-width':1},g);
+  for(let y=Math.ceil(y0/40)*40;y<=y1;y+=40) el('line',{x1:x0,y1:y,x2:x1,y2:y,stroke:'var(--grid)','stroke-width':1},g);
+  const ay=y0+22, ax=x0+14; el('path',{d:`M${ax+70} ${ay}H${ax+8}M${ax+20} ${ay-8}L${ax+8} ${ay}L${ax+20} ${ay+8}`,stroke:'var(--dim)','stroke-width':3,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},g);
+  const t=el('text',{x:ax+78,y:ay+5,fill:'var(--dim)','font-size':15,'font-family':'Archivo,system-ui,sans-serif'},g); t.textContent='front · marching toward you';
+  for(const p of P){ const s=p.s;
+    if(s.off){ el('path',{d:'M0-13 3.8-4 13-4 5.6 2 8.4 12 0 6.2-8.4 12-5.6 2-13-4-3.8-4Z',transform:`translate(${p.x} ${p.y})`,fill:'var(--red)',stroke:'var(--dotk)','stroke-width':1},g); continue; }
+    if(s.rad){ el('circle',{cx:p.x,cy:p.y,r:10,fill:'var(--card)',stroke:'var(--green)','stroke-width':3},g); el('path',{d:`M${p.x} ${p.y-10}V${p.y-20}`,stroke:'var(--green)','stroke-width':3},g); continue; }
+    if(s.veh){ el('rect',{x:p.x-22,y:p.y-14,width:44,height:28,rx:6,fill:s.lead?'var(--lead)':'var(--dot)',stroke:'var(--dotk)','stroke-width':2},g); continue; }
+    el('circle',{cx:p.x,cy:p.y,r:s.lead?13:11,fill:s.lead?'var(--lead)':'var(--dot)',stroke:'var(--dotk)','stroke-width':2},g);
+  }
+}
+const host=document.getElementById('cards');
+for(const spec of F){
+  const c=document.createElement('article'); c.className='card'; c.id='f-'+spec.id;
+  c.innerHTML='<h3>'+spec.name+'<code>'+spec.id+'</code></h3><div class="fig"><svg role="img" aria-label="'+spec.name+' formation diagram"></svg></div>'
+   +'<div class="ctl"><label>'+(spec.label||(spec.esc?'Vehicles':'Count'))+' <input type="range" class="n" min="'+spec.n[0]+'" max="'+spec.n[1]+'" value="'+spec.n[2]+'"><output class="no"></output></label>'
+   +(spec.esc?'<label>Escort <input type="range" class="e" min="'+spec.esc[0]+'" max="'+spec.esc[1]+'" value="'+spec.esc[2]+'"><output class="eo"></output></label>':'')
+   +(spec.off?'<label><input type="checkbox" class="of"'+(spec.offOn?' checked':'')+'> officer</label><label><input type="checkbox" class="ra"> radioman</label>':'')
+   +'</div><p>'+spec.text+'</p><div class="facts"></div>';
+  host.appendChild(c);
+  const svg=c.querySelector('svg'), n=c.querySelector('.n'), e=c.querySelector('.e'), of=c.querySelector('.of'), ra=c.querySelector('.ra');
+  const up=()=>{ const nv=+n.value, ev=e?+e.value:0; c.querySelector('.no').textContent=nv; if(e) c.querySelector('.eo').textContent=ev;
+    draw(svg,spec,nv,ev,of&&of.checked,ra&&ra.checked); c.querySelector('.facts').textContent=spec.facts(nv,ev); };
+  [n,e,of,ra].forEach(x=>x&&x.addEventListener('input',up)); up();
+}
+})();
+</script>
+</body>
+</html>
