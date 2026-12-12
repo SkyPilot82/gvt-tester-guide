@@ -61,70 +61,67 @@ code{font:13px var(--mono);background:var(--paper2);padding:1px 5px;border-radiu
 footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-size:13px}
 </style>
 <style>
-:root{--dot:#c9a46a;--dotk:#5c4422;--lead:#8a6a25;--grid:rgba(60,50,20,.10);--box:#a77a3f}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dot:#d9b67a;--dotk:#2a1f0e;--lead:#f0c25a;--grid:rgba(255,255,240,.07);--box:#8a6a3a}}
-:root[data-theme="dark"]{--dot:#d9b67a;--dotk:#2a1f0e;--lead:#f0c25a;--grid:rgba(255,255,240,.07);--box:#8a6a3a}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;box-shadow:var(--shadow);min-width:0}
-.card h3{font:400 20px/1.1 "Black Ops One",Archivo,sans-serif;color:var(--green-d);margin:2px 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h3{font:400 20px/1.1 "Black Ops One",Archivo,sans-serif;color:var(--green-d);margin:2px 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .card h3 code{font-size:11.5px;font-family:var(--mono);color:var(--dim);background:none;padding:0}
 .card p{font-size:14.5px;margin:6px 0}
-.fig{background:var(--paper2);border-radius:10px;margin:8px 0;overflow:hidden}
-.fig svg{display:block;width:100%;height:auto}
-.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--dim)}
-.ctl label{display:flex;gap:6px;align-items:center}
-.ctl input[type=range]{width:130px;accent-color:var(--green)}
-.ctl output{font:600 13px var(--mono);color:var(--ink);min-width:2ch}
+.clip{position:relative;border-radius:10px;overflow:hidden;background:#cfe3b4;aspect-ratio:4/3}
+.clip video{display:block;width:100%;height:100%;object-fit:cover}
+.clip .cap{position:absolute;left:8px;bottom:8px;font:600 11.5px var(--mono);background:rgba(20,22,14,.72);color:#f4efdc;padding:3px 7px;border-radius:6px}
 .facts{font:12.5px/1.45 var(--mono);color:var(--dim);margin-top:6px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;margin:6px 0}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.tag{display:inline-block;font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--green-l);color:var(--green-d)}
-.tag.no{background:var(--tan-l);color:var(--tan)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);margin-bottom:18px;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{font:600 13px Archivo,system-ui,sans-serif;background:transparent;color:var(--ink);border:0;padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--green);color:#fff}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:10px 0 4px}
+.pair figure{margin:0}
+.pair figcaption{font-size:14px;margin-top:6px}
+.pair figcaption b{color:var(--green-d)}
+.pair .was b{color:var(--red)}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
   <small>Green vs. Tan · level tester reference</small>
   <h1>Enemy Formations</h1>
-  <p>What every formation in the tester's dropdown should look like when the tan army marches in. Each diagram is drawn from the game's own seat math, so spacing is exact. Use the slider to match the count on the group you are testing, then compare it with what you see on the field.</p>
+  <p>Real game footage of every formation in the tester's dropdown, filmed in the level tester on build 37.92. Each clip is the tan army marching in from the right edge on level 201's field, exactly as it plays. Compare what you see on the field with these.</p>
   <a class="go" href="https://skypilot82.github.io/lt-b43d026d0e3499b8/">Open the level tester →</a>
   &nbsp; <a class="go" style="background:transparent;color:#f4efdc;border:2px solid var(--tan)" href="../">Tester guide →</a>
 </div></header>
 <main>
+<div class="bar"><span>Playback</span><span class="seg" role="group" aria-label="Playback speed"><button data-rate="1" aria-pressed="true">1×</button><button data-rate="2" aria-pressed="false">2×</button><button data-rate="0" aria-pressed="false">Pause</button></span><span style="color:var(--dim)">Each clip runs 18 seconds from the moment the group enters, then loops.</span></div>
 <nav class="toc"><b>On this page</b><ol>
-  <li><a href="#read">How to read the diagrams</a></li>
-  <li><a href="#shapes">The marching shapes</a></li>
-  <li><a href="#loose">Shapes with no fixed layout</a></li>
+  <li><a href="#watch">How to watch the clips</a></li>
+  <li><a href="#fix">Redcoat rows: before and after the fix</a></li>
+  <li><a href="#shapes">Every formation</a></li>
   <li><a href="#normal">What is normal in play</a></li>
   <li><a href="#report">Reporting a formation that looks wrong</a></li>
 </ol></nav>
 
-<section id="read">
-<h2>How to read the diagrams</h2>
-<p>The tan army enters on the right and marches <b>left</b>, toward your toy box. In every diagram the <b>front of the formation faces left</b>, the same way you see it in the game.</p>
-<div class="legend">
-  <span><svg width="18" height="18" viewBox="-9 -9 18 18"><circle r="7" fill="var(--dot)" stroke="var(--dotk)" stroke-width="1.5"/></svg> one soldier of the group's unit</span>
-  <span><svg width="18" height="18" viewBox="-9 -9 18 18"><circle r="7" fill="var(--lead)" stroke="var(--dotk)" stroke-width="1.5"/></svg> the lead (wedge tank, vee point)</span>
-  <span><svg width="18" height="18" viewBox="-9 -9 18 18"><path d="M0-7 2-2 7-2 3 1 4.5 6.5 0 3.3-4.5 6.5-3 1-7-2-2-2Z" fill="var(--red)"/></svg> officer</span>
-  <span><svg width="18" height="18" viewBox="-9 -9 18 18"><circle r="6" fill="none" stroke="var(--green)" stroke-width="2"/><path d="M0-6V-9" stroke="var(--green)" stroke-width="2"/></svg> radioman</span>
-  <span><svg width="30" height="12" viewBox="0 0 30 12"><path d="M2 6H28" stroke="var(--grid)" stroke-width="10"/></svg> background grid = 40 game pixels</span>
+<section id="watch">
+<h2>How to watch the clips</h2>
+<ul>
+  <li><b>The tan army enters on the right and marches left</b>, toward your toy box, which is off the left edge of the clip.</li>
+  <li><b>The brown crate with the star is the tan toy box.</b> It is solid and stands right in their entry lane, so most groups pass close to it.</li>
+  <li><b>The sandbag gun nest in the middle</b> is part of level 201's map, not part of the formation.</li>
+  <li><b>No green army is on the field</b>, so the tan march undisturbed. In a real fight they stop to shoot and take losses, so shapes loosen sooner.</li>
+  <li><b>These clips include the formation fix that is being tested now.</b> Until it reaches the online tester, groups that pass the toy box there will look like the "before" clip below.</li>
+</ul>
+</section>
+
+<section id="fix">
+<h2>Redcoat rows: before and after the fix</h2>
+<p>The same group, 10 riflemen and an officer, entering in the toy box's lane.</p>
+<div class="pair">
+  <figure class="was"><div class="clip"><video data-src="clips/redcoat-old.mp4" muted loop playsinline preload="none" aria-label="Redcoat rows before the fix"></video><span class="cap">before</span></div><figcaption><b>Before.</b> The men whose spots overlap the box are routed round it one by one, the block tilts, and the ranks come apart.</figcaption></figure>
+  <figure><div class="clip"><video data-src="clips/redcoat-new.mp4" muted loop playsinline preload="none" aria-label="Redcoat rows after the fix"></video><span class="cap">after</span></div><figcaption><b>After.</b> The files that overlap the box part above and below it together, then close back into two straight ranks.</figcaption></figure>
 </div>
-<p>For scale, a soldier sprite is about 50 game pixels wide, and the whole field is about 1,240 wide by 530 tall. Officers always march at the back, 48 pixels behind the rearmost man; a radioman stands beside the officer.</p>
 </section>
 
 <section id="shapes" style="background:none;border:0;box-shadow:none;padding:0">
-<h2 style="margin-left:4px">The marching shapes</h2>
-<div class="grid" id="cards"></div>
-</section>
-
-<section id="loose">
-<h2>Shapes with no fixed layout</h2>
-<ul>
-  <li><b>Guerrilla (scattered).</b> Every man enters on his own at a random spot along the chosen edge, then moves in short dashes and dives. There is no shape to hold. Crawlers use it most.</li>
-  <li><b>Solo (spread out).</b> Same random entry, one man at a time, but each walks normally on his own. Snipers, jeeps and lone vehicles use it.</li>
-  <li><b>Spout.</b> Drops men at fixed points that only the game's own set pieces define. On a group you add in the tester it spawns <b>nobody</b>, so avoid it.</li>
-  <li><b>Boss &amp; special.</b> These belong to one boss or one set piece. On any other level most of them march as a plain column, and some do nothing.</li>
-</ul>
+<h2 style="margin-left:4px">Every formation</h2>
+<div class="grid"><article class="card" id="f-column"><h3>Column<code>column</code></h3><div class="clip"><video data-src="clips/column.mp4" muted loop playsinline preload="none" aria-label="Column formation, real game footage"></video><span class="cap">6 riflemen</span></div><p>Single file, one man behind the other. The default for most groups, and what most special formations fall back to.</p><div class="facts">single file · 36 px nose to tail</div></article><article class="card" id="f-line"><h3>Line<code>line</code></h3><div class="clip"><video data-src="clips/line.mp4" muted loop playsinline preload="none" aria-label="Line formation, real game footage"></video><span class="cap">7 riflemen</span></div><p>Everyone side by side in one rank, facing your toy box. Wide lines get squeezed at the top and bottom of the field.</p><div class="facts">one rank · 42 px apart</div></article><article class="card" id="f-push"><h3>Push (2 deep)<code>push</code></h3><div class="clip"><video data-src="clips/push.mp4" muted loop playsinline preload="none" aria-label="Push (2 deep) formation, real game footage"></video><span class="cap">8 riflemen</span></div><p>One wide rank with every second man stepped back half a pace, so it reads as a saw-tooth line two deep.</p><div class="facts">38 px across · every other man 34 px back</div></article><article class="card" id="f-redcoat"><h3>Redcoat rows<code>redcoat</code></h3><div class="clip"><video data-src="clips/redcoat.mp4" muted loop playsinline preload="none" aria-label="Redcoat rows formation, real game footage"></video><span class="cap">10 riflemen + officer</span></div><p>Two tight ranks shoulder to shoulder, the front rank directly ahead of the back rank, officer behind. Every few seconds the block halts, presents and fires one volley together, then marches on.</p><div class="facts">two ranks · 38 px across · 42 px between ranks</div></article><article class="card" id="f-wedge"><h3>Wedge<code>wedge</code></h3><div class="clip"><video data-src="clips/wedge.mp4" muted loop playsinline preload="none" aria-label="Wedge formation, real game footage"></video><span class="cap">1 tank + 6 rifle escort</span></div><p>One vehicle at the point with its rifle escort fanning back in a V behind it. The group's count never adds more tanks, and a wedge you add in the tester has no escort unless the game gave it one.</p><div class="facts">escort rows 42 px back, 38 px out</div></article><article class="card" id="f-vee"><h3>Vee<code>vee</code></h3><div class="clip"><video data-src="clips/vee.mp4" muted loop playsinline preload="none" aria-label="Vee formation, real game footage"></video><span class="cap">7 riflemen</span></div><p>One man at the point and two arms trailing back like geese. Past five men per arm, a second, tighter V starts inside the first.</p><div class="facts">each step 40 px back, 34 px out</div></article><article class="card" id="f-crescent"><h3>Crescent<code>crescent</code></h3><div class="clip"><video data-src="clips/crescent.mp4" muted loop playsinline preload="none" aria-label="Crescent formation, real game footage"></video><span class="cap">9 riflemen</span></div><p>A curved arc that bulges toward you in the middle with its two horns trailing back. Beyond nine men a second, wider ring forms behind the first.</p><div class="facts">arc of up to 9 · 2nd ring 56 px wider</div></article><article class="card" id="f-pincer"><h3>Pincer (both flanks)<code>pincer</code></h3><div class="clip"><video data-src="clips/pincer.mp4" muted loop playsinline preload="none" aria-label="Pincer (both flanks) formation, real game footage"></video><span class="cap">10 riflemen + officer</span></div><p>The group splits in half: one column enters from the upper right and one from the lower right, so they close on you from both flanks. The officer rides with the top column.</p><div class="facts">two columns · half the count each</div></article><article class="card" id="f-convoy"><h3>Convoy<code>convoy</code></h3><div class="clip"><video data-src="clips/convoy.mp4" muted loop playsinline preload="none" aria-label="Convoy formation, real game footage"></video><span class="cap">3 jeeps + 8 rifle escort</span></div><p>Built for vehicles: they roll in wide lanes, up to four per lane, with the rifle escort marching in blocks on either side.</p><div class="facts">vehicles 95 px apart · escort 50 px out each side</div></article><article class="card" id="f-creep"><h3>Creep<code>creep</code></h3><div class="clip"><video data-src="clips/creep.mp4" muted loop playsinline preload="none" aria-label="Creep formation, real game footage"></video><span class="cap">18 riflemen</span></div><p>A wide block nine men across, row after row. A short last row fills from the bottom up.</p><div class="facts">9 across · 44 px apart · rows 40 px back</div></article><article class="card" id="f-guerrilla"><h3>Guerrilla (scattered)<code>guerrilla</code></h3><div class="clip"><video data-src="clips/guerrilla.mp4" muted loop playsinline preload="none" aria-label="Guerrilla (scattered) formation, real game footage"></video><span class="cap">7 crawlers</span></div><p>No shape to hold. Every man enters on his own at a random spot along the edge, then moves in short dashes and dives.</p><div class="facts">random entry per man</div></article><article class="card" id="f-solo"><h3>Solo (spread out)<code>solo</code></h3><div class="clip"><video data-src="clips/solo.mp4" muted loop playsinline preload="none" aria-label="Solo (spread out) formation, real game footage"></video><span class="cap">4 snipers</span></div><p>Same random entry, one man at a time, but each walks normally on his own. Snipers, jeeps and lone vehicles use it.</p><div class="facts">random entry per man</div></article></div>
 </section>
 
 <section id="normal">
@@ -134,99 +131,26 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-s
   <li><b>Redcoat rows stop to fire.</b> Every 3.2 seconds the block halts for about a second, presents, and fires one volley together. That pause is on purpose.</li>
   <li><b>Formations dissolve on purpose.</b> A block breaks into free men when it gets within about 115 pixels of its target, when it reaches a river crossing or a canyon wall, or if it is stuck for 2.5 seconds. After that, loose movement is expected.</li>
   <li><b>The field's top and bottom edges squeeze tall shapes.</b> Men cannot walk off the field, so a tall line or crescent that enters near an edge has its outer men pressed in until it moves toward the middle.</li>
-  <li><b>Passing their own toy box.</b> The tan toy box stands in the enemies' entry lane and is solid. With the formation fix that is being tested now, the files that overlap the box part above and below it and close back up just after it, while the rest of the block keeps its shape. Without the fix, men peel off around the box one by one and the whole block tilts, which is the "breaking formation" Wyatt noticed on redcoat rows.</li>
+  <li><b>Spout</b> drops men at fixed points that only the game's own set pieces define. On a group you add in the tester it spawns nobody, so avoid it.</li>
+  <li><b>Boss &amp; special formations</b> belong to one boss or set piece. On other levels most of them march as a plain column, and some do nothing.</li>
 </ul>
 </section>
 
 <section id="report">
 <h2>Reporting a formation that looks wrong</h2>
-<p>Say which level, which wave and which group (the Waves panel lists them), the formation and count, the entry side, and what you saw versus this page. A screenshot or a short clip helps most. Note whether it happened right at the entry, while passing the tan toy box, or later in the march.</p>
+<p>Say which level, wave and group (the Waves panel lists them), the formation and count, the entry side, and what you saw versus the clip here. A screenshot or a short recording helps most. Note whether it happened right at the entry, while passing the tan toy box, or later in the march.</p>
 </section>
 </main>
-<footer>Green vs. Tan · enemy formation reference · drawn from client v37.92 seat math · December 12, 2026</footer>
+<footer>Green vs. Tan · enemy formation reference · footage from the level tester, client v37.92, with the formation fix · December 12, 2026</footer>
 <script>
 (function(){
-const F=[
- {id:'column',name:'Column',n:[2,14,6],off:1,
-  seats:n=>{const L=[];for(let i=0;i<n;i++)L.push([-i*36,0]);return L;},
-  facts:n=>'single file · 36 px nose to tail · '+((n-1)*36)+' px long',
-  text:'Single file, one man behind the other. The default for most groups, and what most special formations fall back to.'},
- {id:'line',name:'Line',n:[2,14,7],off:1,
-  seats:n=>{const L=[];for(let i=0;i<n;i++)L.push([0,(i-(n-1)/2)*42]);return L;},
-  facts:n=>'one rank · 42 px apart · '+((n-1)*42)+' px wide',
-  text:'Everyone side by side in one rank, facing your toy box. Wide lines get squeezed at the field\'s top and bottom edges.'},
- {id:'push',name:'Push (2 deep)',n:[2,16,8],off:1,
-  seats:n=>{const L=[];for(let i=0;i<n;i++)L.push([-(i%2)*34,(i-(n-1)/2)*38]);return L;},
-  facts:n=>'zig-zag rank · 38 px across · every other man 34 px back',
-  text:'A single wide rank with every second man stepped back half a pace, so it reads as a saw-tooth line two deep.'},
- {id:'redcoat',name:'Redcoat rows',n:[2,16,10],off:1,offOn:1,
-  seats:n=>{const L=[],c=Math.ceil(n/2);for(let i=0;i<n;i++){const r=i%2,k=(i/2)|0;L.push([-r*42,(k-(c-1)/2)*38]);}return L;},
-  facts:n=>'two ranks · 38 px across · ranks 42 px apart · '+Math.ceil(n/2)+' files',
-  text:'Two tight ranks marching shoulder to shoulder, the front rank directly ahead of the back rank. They halt every few seconds to fire a volley together. The campaign always sends them with an officer.'},
- {id:'wedge',name:'Wedge',n:[0,12,6],lead:1,label:'Rifle escort',
-  seats:n=>{const L=[[0,0]];for(let k=1;k<=n;k++){const r=Math.ceil(k/2);L.push([-42*r,(k%2?1:-1)*38*r]);}return L;},
-  facts:n=>'ONE lead unit (the count is ignored) + '+n+' riflemen fanning back 42 px per row',
-  text:'Made for tanks: one vehicle at the point and its rifle escort spreading back in a V behind it. The group\'s count does not add more tanks. The escort comes from the game\'s own group, so a wedge you add in the tester is a lone vehicle.'},
- {id:'vee',name:'Vee',n:[2,15,7],off:1,lead:1,
-  seats:n=>{const L=[[0,0]];for(let i=1;i<n;i++){const g=Math.ceil(i/2),s=(i%2?1:-1),r=Math.floor((g-1)/5)%7,t=((g-1)%5)+1;L.push([-40*t-20*r,s*(34*t-8*r)]);}return L;},
-  facts:n=>'point man + two arms · each step 40 px back, 34 px out',
-  text:'One man at the point and two arms trailing back like a flock of geese. Past five men per arm, a second, tighter V starts inside the first.'},
- {id:'crescent',name:'Crescent',n:[3,18,9],off:1,
-  seats:n=>{const L=[];for(let i=0;i<n;i++){const ring=Math.floor(i/9),j=i%9,nr=Math.max(1,Math.min(9,n-ring*9)),a=nr>1?(j/(nr-1)-0.5)*2.4:0,R=118+56*(ring%3);L.push([-R*(1-Math.cos(a)),R*Math.sin(a)]);}return L;},
-  facts:n=>'arc of up to 9 · middle forward, horns back · 2nd ring 56 px wider',
-  text:'A curved arc that bulges toward you in the middle, with its two horns trailing back. Beyond nine men a second, wider ring forms behind the first.'},
- {id:'pincer',name:'Pincer (both flanks)',n:[2,16,10],off:1,pincer:1,
-  seats:n=>{const h=Math.ceil(n/2),L=[];for(let i=0;i<h;i++)L.push([-i*36,135]);for(let i=0;i<n-h;i++)L.push([-i*36,-135]);return L;},
-  facts:n=>'split in two columns · '+Math.ceil(n/2)+' top, '+(n-Math.ceil(n/2))+' bottom · officer rides the top one',
-  text:'The group splits in half: one column enters from the upper right and one from the lower right, so they close on you from both flanks. The gap between them varies with the random entry points.'},
- {id:'convoy',name:'Convoy',n:[1,12,4],esc:[0,20,8],off:1,lead:1,
-  seats:(n,e)=>{const L=[];for(let i=0;i<n;i++){const s=i%20,c=s%4,ln=Math.floor(s/4);L.push([-95*c,[0,130,-130,240,-240][ln],1]);}for(let k=0;k<e;k++){const sd=(k%2?1:-1),ix=Math.floor(k/2)%50,c=ix%5,rk=Math.floor(ix/5)%5,ly=Math.floor(ix/25);L.push([-60*c-25-55*ly,sd*(50+42*rk)]);}return L;},
-  facts:(n,e)=>'vehicles 95 px apart in lanes of 4 · lanes 130 px apart · '+e+' riflemen in blocks on both sides',
-  text:'Built for vehicles: they roll in wide lanes, up to four per lane, with rifle escorts marching in blocks on either side of the lead lane.'},
- {id:'creep',name:'Creep',n:[3,36,18],off:1,
-  seats:n=>{const L=[];for(let i=0;i<n;i++){const c=i%9,r=Math.floor(i/9)%8;L.push([-40*r,(c-4)*44]);}return L;},
-  facts:n=>'block 9 across · 44 px apart · rows 40 px back · '+Math.ceil(n/9)+' row'+(Math.ceil(n/9)>1?'s':''),
-  text:'A wide block nine men across, row after row. A short last row fills from the bottom up, so it is not centred.'}
-];
-const NS='http://www.w3.org/2000/svg';
-function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
-function draw(svg,spec,n,e,off,rad){
-  while(svg.firstChild)svg.removeChild(svg.firstChild);
-  let S=spec.seats(n,e).map(s=>({fx:s[0],fy:s[1],veh:s[2]}));
-  if(spec.lead && S.length){ S[0].lead=1; if(spec.id==='wedge') S[0].veh=1; }
-  if(spec.pincer){ const tops=S.filter(s=>s.fy>0); const rear=Math.min(...tops.map(s=>s.fx)); if(off) S.push({fx:rear-48,fy:135,off:1}); if(rad) S.push({fx:rear-48,fy:135+38,rad:1}); }
-  else if(S.length){ const rear=Math.min(...S.map(s=>s.fx)); if(off) S.push({fx:rear-48,fy:0,off:1}); if(rad) S.push({fx:rear-48,fy:38,rad:1}); }
-  const P=S.map(s=>({x:-s.fx,y:-s.fy,s}));
-  const xs=P.map(p=>p.x), ys=P.map(p=>p.y); const pad=46;
-  let x0=Math.min(...xs)-pad-40, x1=Math.max(...xs)+pad, y0=Math.min(...ys)-pad, y1=Math.max(...ys)+pad;
-  const minW=360,minH=200; if(x1-x0<minW){const c=(x0+x1)/2;x0=c-minW/2;x1=c+minW/2;} if(y1-y0<minH){const c=(y0+y1)/2;y0=c-minH/2;y1=c+minH/2;}
-  svg.setAttribute('viewBox',[x0,y0,x1-x0,y1-y0].join(' '));
-  const g=el('g',{},svg);
-  for(let x=Math.ceil(x0/40)*40;x<=x1;x+=40) el('line',{x1:x,y1:y0,x2:x,y2:y1,stroke:'var(--grid)','stroke-width':1},g);
-  for(let y=Math.ceil(y0/40)*40;y<=y1;y+=40) el('line',{x1:x0,y1:y,x2:x1,y2:y,stroke:'var(--grid)','stroke-width':1},g);
-  const ay=y0+22, ax=x0+14; el('path',{d:`M${ax+70} ${ay}H${ax+8}M${ax+20} ${ay-8}L${ax+8} ${ay}L${ax+20} ${ay+8}`,stroke:'var(--dim)','stroke-width':3,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},g);
-  const t=el('text',{x:ax+78,y:ay+5,fill:'var(--dim)','font-size':15,'font-family':'Archivo,system-ui,sans-serif'},g); t.textContent='front · marching toward you';
-  for(const p of P){ const s=p.s;
-    if(s.off){ el('path',{d:'M0-13 3.8-4 13-4 5.6 2 8.4 12 0 6.2-8.4 12-5.6 2-13-4-3.8-4Z',transform:`translate(${p.x} ${p.y})`,fill:'var(--red)',stroke:'var(--dotk)','stroke-width':1},g); continue; }
-    if(s.rad){ el('circle',{cx:p.x,cy:p.y,r:10,fill:'var(--card)',stroke:'var(--green)','stroke-width':3},g); el('path',{d:`M${p.x} ${p.y-10}V${p.y-20}`,stroke:'var(--green)','stroke-width':3},g); continue; }
-    if(s.veh){ el('rect',{x:p.x-22,y:p.y-14,width:44,height:28,rx:6,fill:s.lead?'var(--lead)':'var(--dot)',stroke:'var(--dotk)','stroke-width':2},g); continue; }
-    el('circle',{cx:p.x,cy:p.y,r:s.lead?13:11,fill:s.lead?'var(--lead)':'var(--dot)',stroke:'var(--dotk)','stroke-width':2},g);
-  }
-}
-const host=document.getElementById('cards');
-for(const spec of F){
-  const c=document.createElement('article'); c.className='card'; c.id='f-'+spec.id;
-  c.innerHTML='<h3>'+spec.name+'<code>'+spec.id+'</code></h3><div class="fig"><svg role="img" aria-label="'+spec.name+' formation diagram"></svg></div>'
-   +'<div class="ctl"><label>'+(spec.label||(spec.esc?'Vehicles':'Count'))+' <input type="range" class="n" min="'+spec.n[0]+'" max="'+spec.n[1]+'" value="'+spec.n[2]+'"><output class="no"></output></label>'
-   +(spec.esc?'<label>Escort <input type="range" class="e" min="'+spec.esc[0]+'" max="'+spec.esc[1]+'" value="'+spec.esc[2]+'"><output class="eo"></output></label>':'')
-   +(spec.off?'<label><input type="checkbox" class="of"'+(spec.offOn?' checked':'')+'> officer</label><label><input type="checkbox" class="ra"> radioman</label>':'')
-   +'</div><p>'+spec.text+'</p><div class="facts"></div>';
-  host.appendChild(c);
-  const svg=c.querySelector('svg'), n=c.querySelector('.n'), e=c.querySelector('.e'), of=c.querySelector('.of'), ra=c.querySelector('.ra');
-  const up=()=>{ const nv=+n.value, ev=e?+e.value:0; c.querySelector('.no').textContent=nv; if(e) c.querySelector('.eo').textContent=ev;
-    draw(svg,spec,nv,ev,of&&of.checked,ra&&ra.checked); c.querySelector('.facts').textContent=spec.facts(nv,ev); };
-  [n,e,of,ra].forEach(x=>x&&x.addEventListener('input',up)); up();
-}
+  let rate=1; const vids=[...document.querySelectorAll('video[data-src]')];
+  const apply=v=>{ if(rate===0){ v.pause(); return; } v.playbackRate=rate; if(v.dataset.on==='1'){ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } };
+  const io=('IntersectionObserver' in window)? new IntersectionObserver(es=>{ for(const e of es){ const v=e.target;
+      if(e.isIntersecting){ if(!v.src){ v.src=v.dataset.src; v.preload='auto'; } v.dataset.on='1'; apply(v); } else { v.dataset.on='0'; v.pause(); } } },{rootMargin:'200px 0px'}) : null;
+  vids.forEach(v=>{ if(io) io.observe(v); else { v.src=v.dataset.src; v.dataset.on='1'; apply(v); } });
+  const btns=[...document.querySelectorAll('.seg button')];
+  btns.forEach(b=>b.addEventListener('click',()=>{ rate=+b.dataset.rate; btns.forEach(x=>x.setAttribute('aria-pressed', x===b? 'true':'false')); vids.forEach(v=>{ if(v.src) apply(v); }); }));
 })();
 </script>
 </body>
