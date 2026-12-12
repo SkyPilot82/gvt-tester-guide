@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GVT Levels 281–300 Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe6cf; --paper2:#e6dbbd; --card:#fbf6e8; --ink:#2a2a1c; --dim:#6b6650; --line:#cdbf98;
+  --green:#4f6b2c; --green-d:#36491d; --green-l:#dfe8c9; --tan:#b48a4a; --tan-l:#f2e3c4; --red:#a23b2a;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; color-scheme:light dark;
+  --shadow:0 1px 0 rgba(60,50,20,.08),0 6px 18px -10px rgba(60,50,20,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#1b1d14; --paper2:#22251a; --card:#272a1e; --ink:#ece6d2; --dim:#a7a088; --line:#3d4130;
+    --green:#8fb35a; --green-d:#b5d47f; --green-l:#2f3a1f; --tan:#d6ad6a; --tan-l:#3a3121; --red:#e07b67;
+    --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.8); color-scheme:dark;
+  }
+  :root:not([data-theme="light"]) .top{background:#2b3519}
+}
+:root[data-theme="dark"]{
+  --paper:#1b1d14; --paper2:#22251a; --card:#272a1e; --ink:#ece6d2; --dim:#a7a088; --line:#3d4130;
+  --green:#8fb35a; --green-d:#b5d47f; --green-l:#2f3a1f; --tan:#d6ad6a; --tan-l:#3a3121; --red:#e07b67;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.8); color-scheme:dark;
+}
+:root[data-theme="dark"] .top{background:#2b3519}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--green)}
+.top{background:var(--green-d);color:#f4efdc;border-bottom:4px solid var(--tan)}
+.top-in{max-width:860px;margin:0 auto;padding:22px 16px 18px}
+.top small{font:600 11px/1 var(--mono);letter-spacing:.18em;opacity:.75;text-transform:uppercase}
+h1{font:400 34px/1.05 "Black Ops One",Archivo,sans-serif;margin:6px 0 8px;letter-spacing:.02em}
+.top p{margin:0;opacity:.9;max-width:64ch}
+.top .go{display:inline-block;margin-top:14px;background:var(--tan);color:#2a2112;font-weight:800;text-decoration:none;padding:9px 14px;border-radius:10px}
+main{max-width:860px;margin:0 auto;padding:18px 16px 80px}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:22px}
+nav.toc b{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+nav.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
+@media (max-width:600px){nav.toc ol{columns:1}}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px 14px;box-shadow:var(--shadow);margin-bottom:18px;scroll-margin-top:12px}
+h2{font:400 23px/1.15 "Black Ops One",Archivo,sans-serif;color:var(--green-d);margin:16px 0 8px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-top:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-top:0}
+td:first-child{font-weight:700;white-space:nowrap}
+@media (max-width:600px){td:first-child{white-space:normal}}
+code{font:13px var(--mono);background:var(--paper2);padding:1px 5px;border-radius:5px;word-break:break-all}
+.warn{background:var(--tan-l);border-radius:8px;padding:8px 12px}
+.bad{color:var(--red);font-weight:700}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-size:13px}
+</style>
+<style>
+.lead{font-size:17px}
+.kinds td:nth-child(n+2){font-size:13.5px}
+.tag{display:inline-block;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--green-l);color:var(--green-d);white-space:nowrap}
+.tag.boss{background:var(--tan-l);color:var(--tan)}
+.tag.night{background:#2b2f4a;color:#cfd6ff}
+:root[data-theme="dark"] .tag.night{background:#2b2f4a}
+.note{border-left:4px solid var(--tan);padding:6px 12px;background:var(--tan-l);border-radius:0 8px 8px 0;margin:10px 0}
+.ask li{margin:7px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <small>Green vs. Tan · level tester brief</small>
+  <h1>Levels 281–300: the end of Chapter 3</h1>
+  <p>The last twenty levels of the campaign. Chapter 3 ("Tan returns with new tech") runs 201–300, and these are its closing stretch: four unit showcases in a row, then a finale block that ends with General Tan at level 300. This page tells you what each level is built from and what we would like you to look at.</p>
+  <a class="go" href="https://skypilot82.github.io/lt-b43d026d0e3499b8/">Open the level tester →</a>
+  &nbsp; <a class="go" style="background:transparent;color:#f4efdc;border:2px solid var(--tan)" href="../">How the tester works →</a>
+</div></header>
+<main>
+<nav class="toc"><b>On this page</b><ol>
+  <li><a href="#shape">How these levels are built</a></li>
+  <li><a href="#levels">The twenty levels</a></li>
+  <li><a href="#elite">The elite rotation (296–300)</a></li>
+  <li><a href="#units">Who you'll meet</a></li>
+  <li><a href="#ask">What we'd like from you</a></li>
+  <li><a href="#send">Sending your levels</a></li>
+</ol></nav>
+
+<section id="shape">
+<h2>How these levels are built</h2>
+<p class="lead">Every level in this stretch has <b>tan riflemen as the backbone of every wave</b>. The level's named unit is layered on top of them, and the counts grow a little with each level.</p>
+<ul>
+  <li><b>Normal levels run six waves.</b> Semi-boss levels (285, 295) run four. The two boss levels (290, 300) run five.</li>
+  <li><b>On boss and semi-boss levels the headliner enters in wave 1</b> with a health bar and the level's name over it. Boss levels have no tan toy box.</li>
+  <li><b>Terrain:</b> Field = open ground · Muddy = slows movement · River = fight across one or two bridges · Pits = tan-held holes in the ground.</li>
+  <li><b>Night levels</b> in this stretch: 288, 289, 290 and 294. The rest are daylight.</li>
+  <li><b>No hand-tuning exists yet for 281–300.</b> Our per-level enemy tuning stops at 230. These twenty currently play straight off the generic wave builder: no per-level HP, count or pace overrides, and no scripted set pieces. That is a big part of why we want your eyes on them.</li>
+</ul>
+</section>
+
+<section id="levels">
+<h2>The twenty levels</h2>
+<div class="tbl"><table>
+<tr><th>Lvl</th><th>Terrain</th><th>Name</th><th>Layered on the riflemen</th><th>Notes</th></tr>
+<tr><td>281</td><td>Field</td><td>On The Double</td><td>Officers</td><td>Every rifle line marches with an officer who speeds up the men around him</td></tr>
+<tr><td>282</td><td>Muddy</td><td>Hurry Up And Wait</td><td>Officers</td><td>Mud slows the charge</td></tr>
+<tr><td>283</td><td>River · 1 bridge</td><td>Charge The Bridge</td><td>Officers</td><td></td></tr>
+<tr><td>284</td><td>Two tan pits</td><td>Two Pits, Two Charges</td><td>Officers</td><td></td></tr>
+<tr><td>285</td><td>Muddy</td><td>Colonel Quickstep</td><td>Officers</td><td><span class="tag">Semi-boss</span> A tough officer leads wave 1 · 4 waves</td></tr>
+<tr><td>286</td><td>Field</td><td>Few And Tough</td><td>Commandos</td><td>Small counts, high health, a beam weapon</td></tr>
+<tr><td>287</td><td>River · 1 bridge</td><td>They Swim</td><td>Commandos</td><td></td></tr>
+<tr><td>288</td><td>Field</td><td>After Dark</td><td>Commandos</td><td><span class="tag night">Night</span></td></tr>
+<tr><td>289</td><td>River · 1 bridge</td><td>Ripples</td><td>Commandos</td><td><span class="tag night">Night</span></td></tr>
+<tr><td>290</td><td>River · 1 bridge</td><td>Midnight</td><td>Commandos</td><td><span class="tag boss">Boss</span> <span class="tag night">Night</span> A commando with a big health bar · 5 waves</td></tr>
+<tr><td>291</td><td>Field</td><td>The Big Guns</td><td>Heavy tanks + mortars</td><td></td></tr>
+<tr><td>292</td><td>River · 2 bridges</td><td>Heavy Crossing</td><td>Heavy tanks</td><td></td></tr>
+<tr><td>293</td><td>Muddy</td><td>Sink Or Roll</td><td>Tanks</td><td></td></tr>
+<tr><td>294</td><td>River · 1 bridge</td><td>A Very Tall Shadow</td><td>Giant</td><td><span class="tag night">Night</span></td></tr>
+<tr><td>295</td><td>River · 1 bridge</td><td>The Big Shot</td><td>Riflemen only</td><td><span class="tag">Semi-boss</span> The Giant as headliner · 4 waves · a callback to Chapter 1's level 3 of the same name</td></tr>
+<tr><td>296</td><td>Field</td><td>Dress Rehearsal</td><td>Elite rotation</td><td>See the rotation table below</td></tr>
+<tr><td>297</td><td>Muddy</td><td>One More Muddy Mile</td><td>Elite vehicle rotation</td><td>See below</td></tr>
+<tr><td>298</td><td>River · 1 bridge</td><td>One Last River</td><td>Both rotations</td><td>See below</td></tr>
+<tr><td>299</td><td>Three tan pits</td><td>Three Guns</td><td>Elite rotation</td><td></td></tr>
+<tr><td>300</td><td>Finale · mud + 3 tan pits + 2 bridges</td><td>General Tan</td><td>Elite rotation + tanks</td><td><span class="tag boss">Boss</span> The Command Tank · 5 waves · the campaign's last level</td></tr>
+</table></div>
+</section>
+
+<section id="elite">
+<h2>The elite rotation (296–300)</h2>
+<p>Levels 296–299 and the finale don't name a single unit. Each wave pulls <b>two foot-soldier kinds</b> from the chapter's full roster, and the "elite vehicles" slot pulls <b>one vehicle kind</b> per wave. The picks are fixed per level and wave, so you will see exactly this every time you play:</p>
+<div class="tbl"><table class="kinds">
+<tr><th>Lvl</th><th>Wave 1</th><th>Wave 2</th><th>Wave 3</th><th>Wave 4</th><th>Wave 5</th><th>Wave 6</th></tr>
+<tr><td>296</td><td>officers + commandos</td><td>crawlers + snipers</td><td>flame troops + mortars</td><td>shotguns + disguised troops</td><td>radiomen + machine gunners</td><td>bazookas + grenadiers</td></tr>
+<tr><td>297</td><td>tank</td><td>heavy tank</td><td>giant</td><td>jeep</td><td>tank</td><td>heavy tank</td></tr>
+<tr><td>298</td><td>crawlers, snipers, heavy tank</td><td>flame troops, mortars, giant</td><td>shotguns, disguised, jeep</td><td>radiomen, machine gunners, tank</td><td>bazookas, grenadiers, heavy tank</td><td>medics, officers, giant</td></tr>
+<tr><td>299</td><td>snipers + flame troops</td><td>mortars + shotguns</td><td>disguised + radiomen</td><td>machine gunners + bazookas</td><td>grenadiers + medics</td><td>officers + commandos</td></tr>
+<tr><td>300</td><td>flame, mortars, jeep, 2 tanks</td><td>shotguns, disguised, 3 tanks</td><td>radiomen, machine gunners, jeep, 2 tanks</td><td>bazookas, grenadiers, 3 tanks</td><td>medics, officers, jeep, 2 tanks</td><td>—</td></tr>
+</table></div>
+<p>On level 300 the heavy-tank and giant slots are downgraded to regular tanks (boss levels do that by rule). So the finale is the General's Command Tank in wave 1, a steady tank column underneath a mixed infantry parade, across two bridges, in mud, with three tan-held pits.</p>
+</section>
+
+<section id="units">
+<h2>Who you'll meet</h2>
+<div class="tbl"><table>
+<tr><th>Unit</th><th>What it does</th></tr>
+<tr><td>Officers</td><td>Fast, fragile, and they carry a speed aura: every tan soldier near one moves faster. On 281–285 every rifle line also marches with its own officer, so expect charges, not shuffles</td></tr>
+<tr><td>Commandos</td><td>Few of them, tough for a foot soldier, slow, with a long-reaching beam weapon. They come in ones and twos, not crowds</td></tr>
+<tr><td>Heavy tanks</td><td>The big armour. They cross bridges and bank fire. Usually one per wave, sometimes none</td></tr>
+<tr><td>Giant</td><td>A walking boss unit with very long reach. On 295 it is the semi-boss headliner at reduced health; on 294 and the rotation levels it appears as a regular wave unit</td></tr>
+<tr><td>Command Tank</td><td>General Tan's own vehicle, the level 300 boss</td></tr>
+<tr><td>Everyone else</td><td>The rotation levels bring back every kind from earlier in Chapter 3: snipers, crawlers, flame troops, mortars, shotguns, disguised troops, radiomen, machine gunners, bazookas, grenadiers, medics, jeeps and tanks</td></tr>
+</table></div>
+</section>
+
+<section id="ask">
+<h2>What we'd like from you</h2>
+<ol class="ask">
+  <li><b>Set your army first.</b> The UNITS box in the bottom bar starts at 80. Set it where a player would be at this point in the campaign before judging difficulty.</li>
+  <li><b>Try the enemy level ramp.</b> Our plan reserves enemy level 80–100 for levels 231–300, so that 300 lands at 100. Use the <b>Enemy LVL</b> slider in the left box and tell us where each level feels right. If the slider setting alone fixes a level, that is a perfectly good note.</li>
+  <li><b>Judge the pacing of the four showcases.</b> Officers (281–285), commandos (286–290), armour and the giant (291–295), then the rotation (296–299). Does each block teach its unit and then pay it off at the semi-boss or boss?</li>
+  <li><b>Watch the water.</b> "They Swim" and "Ripples" are names only. Check what commandos actually do at a river and tell us whether the levels live up to their titles.</li>
+  <li><b>Play 300 as a finale.</b> It should feel like the end of the war, not just a hard level. Say what's missing.</li>
+  <li><b>Redesign anything you like.</b> Waves, formations, counts, timing, obstacles, night, star challenges, the tide. The guide explains every control.</li>
+</ol>
+<div class="note">If something feels broken rather than badly tuned, say which level and wave, what you expected, and what happened. A screenshot helps.</div>
+</section>
+
+<section id="send">
+<h2>Sending your levels</h2>
+<p>Start any level so the left box shows, click <b>Export</b>, type your name, tick the levels you changed and <b>Download file</b>. One file carries every changed level. Send it to Skylar. Your changes live only in the browser you made them in, so use the same browser on the same computer every time, and export often as a backup.</p>
+<p>Full instructions, including every control and formation: <a href="../">the GVT Level Tester Guide</a>.</p>
+</section>
+</main>
+<footer>Green vs. Tan · levels 281–300 brief · read from client v36.31 · December 11, 2026</footer>
+</body>
+</html>
