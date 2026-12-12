@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GVT Tank Plates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe6cf; --paper2:#e6dbbd; --card:#fbf6e8; --ink:#2a2a1c; --dim:#6b6650; --line:#cdbf98;
+  --green:#4f6b2c; --green-d:#36491d; --green-l:#dfe8c9; --tan:#b48a4a; --tan-l:#f2e3c4; --red:#a23b2a;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; color-scheme:light dark;
+  --shadow:0 1px 0 rgba(60,50,20,.08),0 6px 18px -10px rgba(60,50,20,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#1b1d14; --paper2:#22251a; --card:#272a1e; --ink:#ece6d2; --dim:#a7a088; --line:#3d4130;
+    --green:#8fb35a; --green-d:#b5d47f; --green-l:#2f3a1f; --tan:#d6ad6a; --tan-l:#3a3121; --red:#e07b67;
+    --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.8); color-scheme:dark;
+  }
+  :root:not([data-theme="light"]) .top{background:#2b3519}
+}
+:root[data-theme="dark"]{
+  --paper:#1b1d14; --paper2:#22251a; --card:#272a1e; --ink:#ece6d2; --dim:#a7a088; --line:#3d4130;
+  --green:#8fb35a; --green-d:#b5d47f; --green-l:#2f3a1f; --tan:#d6ad6a; --tan-l:#3a3121; --red:#e07b67;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.8); color-scheme:dark;
+}
+:root[data-theme="dark"] .top{background:#2b3519}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--green)}
+.top{background:var(--green-d);color:#f4efdc;border-bottom:4px solid var(--tan)}
+.top-in{max-width:860px;margin:0 auto;padding:22px 16px 18px}
+.top small{font:600 11px/1 var(--mono);letter-spacing:.18em;opacity:.75;text-transform:uppercase}
+h1{font:400 34px/1.05 "Black Ops One",Archivo,sans-serif;margin:6px 0 8px;letter-spacing:.02em}
+.top p{margin:0;opacity:.9;max-width:64ch}
+.top .go{display:inline-block;margin-top:14px;background:var(--tan);color:#2a2112;font-weight:800;text-decoration:none;padding:9px 14px;border-radius:10px}
+main{max-width:860px;margin:0 auto;padding:18px 16px 80px}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:22px}
+nav.toc b{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+nav.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
+@media (max-width:600px){nav.toc ol{columns:1}}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px 14px;box-shadow:var(--shadow);margin-bottom:18px;scroll-margin-top:12px}
+h2{font:400 23px/1.15 "Black Ops One",Archivo,sans-serif;color:var(--green-d);margin:16px 0 8px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-top:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-top:0}
+td:first-child{font-weight:700;white-space:nowrap}
+@media (max-width:600px){td:first-child{white-space:normal}}
+code{font:13px var(--mono);background:var(--paper2);padding:1px 5px;border-radius:5px;word-break:break-all}
+.warn{background:var(--tan-l);border-radius:8px;padding:8px 12px}
+.bad{color:var(--red);font-weight:700}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-size:13px}
+</style>
+<style>
+:root{--acc:#2f6fd0;--mut:#b9b6a6;--ref:#7d7a6c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--acc:#6ea0ec;--mut:#6c6a5c;--ref:#a29f8f}}
+:root[data-theme="dark"]{--acc:#6ea0ec;--mut:#6c6a5c;--ref:#a29f8f}
+.lead{font-size:17px}
+.chart{display:block;width:100%;height:auto;font:12px Archivo,system-ui,sans-serif}
+.chart .ct{font-size:16px;fill:var(--ink)}
+.chart .q{fill:var(--dim)} .chart .acct{fill:var(--acc)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .ln{fill:none;stroke-width:2} .chart .ln.acc{stroke:var(--acc);stroke-width:2.5} .chart .ln.mut{stroke:var(--mut)} .chart .ln.ref{stroke:var(--ref)}
+.chart .dash{stroke-dasharray:5 4} .chart .dash2{stroke-dasharray:6 4}
+.chart .dot.acc{fill:var(--acc)} .chart .dot.mut{fill:var(--mut)} .chart .dot.ref{fill:var(--ref)}
+.cap{font-size:12.5px;color:var(--dim);margin-top:4px}
+td{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <small>Green vs. Tan · balance note for Wyatt</small>
+  <h1>Tank plates: doubled vs today</h1>
+  <p>Doubling what each armor plate adds roughly doubles an enemy tank's HP and shell damage at every enemy level, but a same-level bazooka still destroys any V1, V2 or V3 tank with one hit at every level from 0 to 100.</p>
+</div></header>
+<main>
+<section>
+<h2>How plates work</h2>
+<p>The V1 and V2 tanks share one track of 8 plates; the V3 adds its own track of 8 on top, which opens once the shared track is full. Each plate adds HP and shell damage; only the V3 is immune to small arms (riflemen, spies, medics, Sarge's pistol). Cells read today → doubled.</p>
+<div class="tbl"><table><tr><th>Tank</th><th>Plate track</th><th>HP per plate</th><th>Shell damage per plate</th><th>Fully plated HP</th><th>Fully plated shell</th><th>Small arms</th></tr><tr><td>V1</td><td>Shared, 8 plates</td><td>about 9 → about 18 (19 with none)</td><td>2 → 4 (6 with none)</td><td>91 → 163</td><td>22 → 38</td><td>Takes full damage</td></tr><tr><td>V2</td><td>Same shared track</td><td>about 9 → about 18 (19 with none)</td><td>3 → 6 (10 with none)</td><td>91 → 163</td><td>34 → 58</td><td>Takes full damage</td></tr><tr><td>V3</td><td>Shared track + 8 V3 plates</td><td>V3 plates: 4 → 8, on top of the shared track</td><td>V3 plates: 5 → 10, on top of 3 → 6</td><td>123 → 227</td><td>74 → 138</td><td><b>Immune</b></td></tr></table></div>
+<p>An enemy's level picks its plates: enemy level × 8 ÷ 100, rounded, so level 25 = 2 plates, 50 = 4, 75 = 6 and 100 = 8. An enemy V3 carries the same number of plates on both tracks.</p>
+</section>
+<section>
+<h2>Enemy tank HP by enemy level</h2>
+<svg viewBox="0 0 760 430" role="img" aria-label="Doubled plates still leave every enemy tank under one bazooka hit" class="chart"><text x="64" y="30" class="ct">Doubled plates still leave every enemy tank under one bazooka hit</text><text x="64" y="52" class="q">Strongest doubled tank: level-100 V3 at 227 HP, against a 383 bazooka hit</text><line x1="64" x2="600" y1="380.0" y2="380.0" class="grid"/><text x="56" y="384.0" text-anchor="end" class="q">0</text><line x1="64" x2="600" y1="309.0" y2="309.0" class="grid"/><text x="56" y="313.0" text-anchor="end" class="q">100</text><line x1="64" x2="600" y1="238.0" y2="238.0" class="grid"/><text x="56" y="242.0" text-anchor="end" class="q">200</text><line x1="64" x2="600" y1="167.0" y2="167.0" class="grid"/><text x="56" y="171.0" text-anchor="end" class="q">300</text><line x1="64" x2="600" y1="96.0" y2="96.0" class="grid"/><text x="56" y="100.0" text-anchor="end" class="q">400</text><text x="56" y="82" text-anchor="end" class="q">HP</text><text x="64.0" y="398" text-anchor="middle" class="q">0</text><text x="198.0" y="398" text-anchor="middle" class="q">25</text><text x="332.0" y="398" text-anchor="middle" class="q">50</text><text x="466.0" y="398" text-anchor="middle" class="q">75</text><text x="600.0" y="398" text-anchor="middle" class="q">100</text><text x="332" y="420" text-anchor="middle" class="q">Enemy level (each 12.5 levels = 1 more plate)</text><path d="M64.0 301.9 L133.7 204.6 L198.0 169.1 L267.7 149.2 L332.0 137.2 L401.7 127.2 L466.0 120.1 L535.7 113.0 L600.0 108.1" class="ln ref dash2"/><circle cx="64.0" cy="301.9" r="3" class="dot ref"><title>Enemy level 0: a same-level bazooka hits a tank for about 110</title></circle><circle cx="133.7" cy="204.6" r="3" class="dot ref"><title>Enemy level 13: a same-level bazooka hits a tank for about 247</title></circle><circle cx="198.0" cy="169.1" r="3" class="dot ref"><title>Enemy level 25: a same-level bazooka hits a tank for about 297</title></circle><circle cx="267.7" cy="149.2" r="3" class="dot ref"><title>Enemy level 38: a same-level bazooka hits a tank for about 325</title></circle><circle cx="332.0" cy="137.2" r="3" class="dot ref"><title>Enemy level 50: a same-level bazooka hits a tank for about 342</title></circle><circle cx="401.7" cy="127.2" r="3" class="dot ref"><title>Enemy level 63: a same-level bazooka hits a tank for about 356</title></circle><circle cx="466.0" cy="120.1" r="3" class="dot ref"><title>Enemy level 75: a same-level bazooka hits a tank for about 366</title></circle><circle cx="535.7" cy="113.0" r="3" class="dot ref"><title>Enemy level 88: a same-level bazooka hits a tank for about 376</title></circle><circle cx="600.0" cy="108.1" r="3" class="dot ref"><title>Enemy level 100: a same-level bazooka hits a tank for about 383</title></circle><text x="608.0" y="112.1" class="q">One bazooka hit</text><path d="M64.0 366.5 L133.7 360.1 L198.0 353.7 L267.7 345.9 L332.0 338.8 L401.7 332.4 L466.0 326.0 L535.7 320.4 L600.0 315.4" class="ln mut"/><circle cx="64.0" cy="366.5" r="3" class="dot mut"><title>V2 today, enemy level 0 (0 plates): 19 HP</title></circle><circle cx="133.7" cy="360.1" r="3" class="dot mut"><title>V2 today, enemy level 13 (1 plates): 28 HP</title></circle><circle cx="198.0" cy="353.7" r="3" class="dot mut"><title>V2 today, enemy level 25 (2 plates): 37 HP</title></circle><circle cx="267.7" cy="345.9" r="3" class="dot mut"><title>V2 today, enemy level 38 (3 plates): 48 HP</title></circle><circle cx="332.0" cy="338.8" r="3" class="dot mut"><title>V2 today, enemy level 50 (4 plates): 58 HP</title></circle><circle cx="401.7" cy="332.4" r="3" class="dot mut"><title>V2 today, enemy level 63 (5 plates): 67 HP</title></circle><circle cx="466.0" cy="326.0" r="3" class="dot mut"><title>V2 today, enemy level 75 (6 plates): 76 HP</title></circle><circle cx="535.7" cy="320.4" r="3" class="dot mut"><title>V2 today, enemy level 88 (7 plates): 84 HP</title></circle><circle cx="600.0" cy="315.4" r="3" class="dot mut"><title>V2 today, enemy level 100 (8 plates): 91 HP</title></circle><text x="608.0" y="319.4" class="q">V2 today 91</text><path d="M64.0 366.5 L133.7 353.7 L198.0 340.9 L267.7 325.3 L332.0 311.1 L401.7 298.4 L466.0 285.6 L535.7 274.2 L600.0 264.3" class="ln acc"/><circle cx="64.0" cy="366.5" r="3" class="dot acc"><title>V2 doubled, enemy level 0 (0 plates): 19 HP</title></circle><circle cx="133.7" cy="353.7" r="3" class="dot acc"><title>V2 doubled, enemy level 13 (1 plates): 37 HP</title></circle><circle cx="198.0" cy="340.9" r="3" class="dot acc"><title>V2 doubled, enemy level 25 (2 plates): 55 HP</title></circle><circle cx="267.7" cy="325.3" r="3" class="dot acc"><title>V2 doubled, enemy level 38 (3 plates): 77 HP</title></circle><circle cx="332.0" cy="311.1" r="3" class="dot acc"><title>V2 doubled, enemy level 50 (4 plates): 97 HP</title></circle><circle cx="401.7" cy="298.4" r="3" class="dot acc"><title>V2 doubled, enemy level 63 (5 plates): 115 HP</title></circle><circle cx="466.0" cy="285.6" r="3" class="dot acc"><title>V2 doubled, enemy level 75 (6 plates): 133 HP</title></circle><circle cx="535.7" cy="274.2" r="3" class="dot acc"><title>V2 doubled, enemy level 88 (7 plates): 149 HP</title></circle><circle cx="600.0" cy="264.3" r="3" class="dot acc"><title>V2 doubled, enemy level 100 (8 plates): 163 HP</title></circle><text x="608.0" y="268.3" class="acct">V2 doubled 163</text><path d="M64.0 366.5 L133.7 357.3 L198.0 348.1 L267.7 337.4 L332.0 327.5 L401.7 318.2 L466.0 309.0 L535.7 300.5 L600.0 292.7" class="ln mut dash"/><circle cx="64.0" cy="366.5" r="3" class="dot mut"><title>V3 today, enemy level 0 (0 plates): 19 HP</title></circle><circle cx="133.7" cy="357.3" r="3" class="dot mut"><title>V3 today, enemy level 13 (1 plates): 32 HP</title></circle><circle cx="198.0" cy="348.1" r="3" class="dot mut"><title>V3 today, enemy level 25 (2 plates): 45 HP</title></circle><circle cx="267.7" cy="337.4" r="3" class="dot mut"><title>V3 today, enemy level 38 (3 plates): 60 HP</title></circle><circle cx="332.0" cy="327.5" r="3" class="dot mut"><title>V3 today, enemy level 50 (4 plates): 74 HP</title></circle><circle cx="401.7" cy="318.2" r="3" class="dot mut"><title>V3 today, enemy level 63 (5 plates): 87 HP</title></circle><circle cx="466.0" cy="309.0" r="3" class="dot mut"><title>V3 today, enemy level 75 (6 plates): 100 HP</title></circle><circle cx="535.7" cy="300.5" r="3" class="dot mut"><title>V3 today, enemy level 88 (7 plates): 112 HP</title></circle><circle cx="600.0" cy="292.7" r="3" class="dot mut"><title>V3 today, enemy level 100 (8 plates): 123 HP</title></circle><text x="608.0" y="296.7" class="q">V3 today 123</text><path d="M64.0 366.5 L133.7 348.1 L198.0 329.6 L267.7 308.3 L332.0 288.4 L401.7 269.9 L466.0 251.5 L535.7 234.5 L600.0 218.8" class="ln acc dash"/><circle cx="64.0" cy="366.5" r="3" class="dot acc"><title>V3 doubled, enemy level 0 (0 plates): 19 HP</title></circle><circle cx="133.7" cy="348.1" r="3" class="dot acc"><title>V3 doubled, enemy level 13 (1 plates): 45 HP</title></circle><circle cx="198.0" cy="329.6" r="3" class="dot acc"><title>V3 doubled, enemy level 25 (2 plates): 71 HP</title></circle><circle cx="267.7" cy="308.3" r="3" class="dot acc"><title>V3 doubled, enemy level 38 (3 plates): 101 HP</title></circle><circle cx="332.0" cy="288.4" r="3" class="dot acc"><title>V3 doubled, enemy level 50 (4 plates): 129 HP</title></circle><circle cx="401.7" cy="269.9" r="3" class="dot acc"><title>V3 doubled, enemy level 63 (5 plates): 155 HP</title></circle><circle cx="466.0" cy="251.5" r="3" class="dot acc"><title>V3 doubled, enemy level 75 (6 plates): 181 HP</title></circle><circle cx="535.7" cy="234.5" r="3" class="dot acc"><title>V3 doubled, enemy level 88 (7 plates): 205 HP</title></circle><circle cx="600.0" cy="218.8" r="3" class="dot acc"><title>V3 doubled, enemy level 100 (8 plates): 227 HP</title></circle><text x="608.0" y="222.8" class="acct">V3 doubled 227</text></svg>
+<p class="cap">GVT level tester, build 37.92 with live tuning · plates = enemy level × 8 ÷ 100, rounded · bazooka hit on a tank measured at levels 50 and 100 (about 2.3× its sheet damage)</p>
+<p>The doubled V3 comes closest, at about 60 percent of one same-level bazooka hit at level 100; every other tank sits further below the line.</p>
+</section>
+<section>
+<h2>V2 tank in a fight</h2>
+<p>Doubled, an enemy V2 still dies to one bazooka hit at every level, takes about twice as many rifle hits, and one-shots a same-level rifleman from level 25 up. Cells read today → doubled; your units are the same level as the tank.</p>
+<div class="tbl"><table><tr><th>Enemy level (plates)</th><th>V2 HP</th><th>Bazooka hits to destroy it</th><th>Rifle hits to destroy it</th><th>V2 shell damage</th><th>Shells to kill your rifleman</th><th>Shells to kill your bazooka</th></tr><tr><td>25 (2)</td><td>37 → 55</td><td>1 → 1</td><td>3 → 4</td><td>16 → 22</td><td>1 → 1</td><td>3 → 2</td></tr><tr><td>50 (4)</td><td>58 → 97</td><td>1 → 1</td><td>5 → 7</td><td>22 → 34</td><td>2 → 1</td><td>4 → 3</td></tr><tr><td>75 (6)</td><td>76 → 133</td><td>1 → 1</td><td>6 → 10</td><td>28 → 46</td><td>2 → 1</td><td>4 → 3</td></tr><tr><td>100 (8)</td><td>91 → 163</td><td>1 → 1</td><td>7 → 12</td><td>34 → 58</td><td>2 → 1</td><td>5 → 3</td></tr></table></div>
+<p>Your rifleman has 15, 26, 34 and 45 HP at levels 25, 50, 75 and 100; your bazooka has 33, 74, 101 and 142. The V1 has the same HP as the V2 with weaker shells (10, 14, 18, 22 today → 14, 22, 30, 38 doubled).</p>
+</section>
+<section>
+<h2>V3 tank in a fight</h2>
+<p>Doubled, an enemy V3 still dies to one bazooka hit at every level, shrugs off rifles entirely once enemy V3s get the small-arms immunity, and kills a same-level bazooka in one shell from level 25 to 75. Cells read today → doubled.</p>
+<div class="tbl"><table><tr><th>Enemy level (plates on each track)</th><th>V3 HP</th><th>Bazooka hits to destroy it</th><th>Rifle hits to destroy it</th><th>V3 shell damage</th><th>Shells to kill your rifleman</th><th>Shells to kill your bazooka</th></tr><tr><td>25 (2 + 2)</td><td>45 → 71</td><td>1 → 1</td><td>Immune</td><td>26 → 42</td><td>1 → 1</td><td>2 → 1</td></tr><tr><td>50 (4 + 4)</td><td>74 → 129</td><td>1 → 1</td><td>Immune</td><td>42 → 74</td><td>1 → 1</td><td>2 → 1</td></tr><tr><td>75 (6 + 6)</td><td>100 → 181</td><td>1 → 1</td><td>Immune</td><td>58 → 106</td><td>1 → 1</td><td>2 → 1</td></tr><tr><td>100 (8 + 8)</td><td>123 → 227</td><td>1 → 1</td><td>Immune</td><td>74 → 138</td><td>1 → 1</td><td>2 → 2</td></tr></table></div>
+<p class="warn">The immunity is the player's V3 rule. Enemy V3 tanks do not have it in the game or the tester today, so riflemen can still hurt them in PVE until it is added.</p>
+</section>
+<section>
+<h2>What doubling does not change</h2>
+<p>The one-hit bazooka kill comes from the campaign's bazooka bonus against vehicles, not from plates. A level-50 bazooka's sheet damage is 149, but in the campaign it lands about 340 to 360 on a tank and about 700 on a jeep; a level-100 bazooka lands about 380 on a tank. The strongest doubled tank, a level-100 V3 at 227 HP, is still below one hit.</p>
+<p>Today's campaign tanks are tuned far tougher: an enemy V2 has 702 HP on level 160 and 971 on level 201, which takes a same-level bazooka 2 to 3 hits. On plates alone, a level-100 V2 would need about 5 times today's plates to take 2 bazooka hits and about 10 times to take 3. The other levers are trimming the campaign's bazooka bonus against vehicles, or adding tanks per wave.</p>
+</section>
+<section>
+<h2>How these numbers were measured</h2>
+<ul>
+  <li>Plate HP and shell damage come from the game's own garage formulas in the level tester on build 37.92 with today's live tuning (HP 19, 28, 37, 48, 58, 67, 76, 84, 91 for 0 to 8 plates). Doubled = the no-plate value plus twice what the plates add.</li>
+  <li>Player unit HP is the Battlefields value at that level, which is also what enemy hits are sized against in the campaign.</li>
+  <li>Bazooka and rifle hits on tanks were measured in the tester on level 160 with level-50 and level-100 player units; levels 25 and 75 use the same 2.3× bazooka bonus. Rifle hits land about 14 on a tank at every level.</li>
+  <li>Hit counts ignore critical hits and shell splash, which only shorten fights.</li>
+</ul>
+</section>
+</main>
+<footer>Green vs. Tan · tank plates balance note · December 12, 2026</footer>
+
+</body>
+</html>
