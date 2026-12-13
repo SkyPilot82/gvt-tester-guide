@@ -156,8 +156,9 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-s
 <p><b>Obstacles</b> (strip at the bottom left): drag Crate, Boulder, Sandbag, Pond, Tan Pit or Empty Pit onto the map. A plain click drops one somewhere on the field. Drag a placed obstacle to move it. <b>Erase</b> lets you click obstacles away one at a time (click Erase again to stop); <b>Clear</b> removes every obstacle you added. Only obstacles you add can be moved or erased: the level's own rocks stay.</p>
 <p><b>Enemy LVL</b> (left box) sets how tough the tan army is:</p>
 <ul>
-  <li>The slider (0–100) gives the enemy soldiers the stats of that level. <b>− 5 / + 5</b> nudge it, <b>= UNITS</b> matches your own units' level, <b>OFF</b> goes back to the level's own numbers.</li>
-  <li>When the panel opens with no number set, it shows the level the enemies already play at (≈).</li>
+  <li><b>Every campaign level starts on a preset</b> (12/13): a straight line from enemy level 0 on level 1 to 140 on level 300 (level 180 → 84). The panel shows it as <b>LEVEL 84 (preset)</b>. Play the level, judge whether that enemy level fits, and move the slider if not — only a number you set is exported.</li>
+  <li>The slider (0–140) gives the enemy soldiers the stats of that level. Up to 100 it is the player's own unit at that rank; past 100 each curve keeps climbing at its 90→100 pace (a rifleman: 45 HP at 100, 61 at 140; tanks keep adding plates). <b>− 5 / + 5</b> nudge it, <b>= UNITS</b> matches your own units' level, <b>PRESET</b> puts the level back on its preset (<b>OFF</b> = the level's own numbers, only where there is no preset: parks, or NEW PVE off).</li>
+  <li>Parks have no preset. With <b>NEW PVE</b> off (bottom bar) there is no preset either, and the panel shows the level the enemies already play at (≈).</li>
   <li>Below the slider you can set a different level per enemy kind. The giant and bosses can't take a level: type their HP and hit damage instead.</li>
 </ul>
 </section>
