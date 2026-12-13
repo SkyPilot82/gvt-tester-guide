@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GVT Levels 81–100 Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe6cf; --paper2:#e6dbbd; --card:#fbf6e8; --ink:#2a2a1c; --dim:#6b6650; --line:#cdbf98;
+  --green:#4f6b2c; --green-d:#36491d; --green-l:#dfe8c9; --tan:#b48a4a; --tan-l:#f2e3c4; --red:#a23b2a;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; color-scheme:light dark;
+  --shadow:0 1px 0 rgba(60,50,20,.08),0 6px 18px -10px rgba(60,50,20,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#1b1d14; --paper2:#22251a; --card:#272a1e; --ink:#ece6d2; --dim:#a7a088; --line:#3d4130;
+    --green:#8fb35a; --green-d:#b5d47f; --green-l:#2f3a1f; --tan:#d6ad6a; --tan-l:#3a3121; --red:#e07b67;
+    --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.8); color-scheme:dark;
+  }
+  :root:not([data-theme="light"]) .top{background:#2b3519}
+}
+:root[data-theme="dark"]{
+  --paper:#1b1d14; --paper2:#22251a; --card:#272a1e; --ink:#ece6d2; --dim:#a7a088; --line:#3d4130;
+  --green:#8fb35a; --green-d:#b5d47f; --green-l:#2f3a1f; --tan:#d6ad6a; --tan-l:#3a3121; --red:#e07b67;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.8); color-scheme:dark;
+}
+:root[data-theme="dark"] .top{background:#2b3519}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--green)}
+.top{background:var(--green-d);color:#f4efdc;border-bottom:4px solid var(--tan)}
+.top-in{max-width:860px;margin:0 auto;padding:22px 16px 18px}
+.top small{font:600 11px/1 var(--mono);letter-spacing:.18em;opacity:.75;text-transform:uppercase}
+h1{font:400 34px/1.05 "Black Ops One",Archivo,sans-serif;margin:6px 0 8px;letter-spacing:.02em}
+.top p{margin:0;opacity:.9;max-width:64ch}
+.top .go{display:inline-block;margin-top:14px;background:var(--tan);color:#2a2112;font-weight:800;text-decoration:none;padding:9px 14px;border-radius:10px}
+main{max-width:860px;margin:0 auto;padding:18px 16px 80px}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:22px}
+nav.toc b{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+nav.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:28px}
+@media (max-width:600px){nav.toc ol{columns:1}}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px 14px;box-shadow:var(--shadow);margin-bottom:18px;scroll-margin-top:12px}
+h2{font:400 23px/1.15 "Black Ops One",Archivo,sans-serif;color:var(--green-d);margin:16px 0 8px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-top:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-top:0}
+td:first-child{font-weight:700;white-space:nowrap}
+@media (max-width:600px){td:first-child{white-space:normal}}
+code{font:13px var(--mono);background:var(--paper2);padding:1px 5px;border-radius:5px;word-break:break-all}
+.warn{background:var(--tan-l);border-radius:8px;padding:8px 12px}
+.bad{color:var(--red);font-weight:700}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-size:13px}
+</style>
+<style>
+.lead{font-size:17px}
+.kinds td:nth-child(n+2){font-size:13.5px}
+.tag{display:inline-block;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--green-l);color:var(--green-d);white-space:nowrap}
+.tag.boss{background:var(--tan-l);color:var(--tan)}
+.tag.night{background:#2b2f4a;color:#cfd6ff}
+:root[data-theme="dark"] .tag.night{background:#2b2f4a}
+.note{border-left:4px solid var(--tan);padding:6px 12px;background:var(--tan-l);border-radius:0 8px 8px 0;margin:10px 0}
+.ask li{margin:7px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <small>Green vs. Tan · level tester brief</small>
+  <h1>Levels 81–100: the end of Chapter 1</h1>
+  <p>The last twenty levels of the first chapter. The tan army's whole early roster is on the field here: rifle crowds, crawlers, V1 tanks and jeeps in numbers, and a boss at the end of most levels. This page tells you what each level is built from, what the tester now does for you, and what we would like you to look at.</p>
+  <a class="go" href="https://skypilot82.github.io/lt-b43d026d0e3499b8/">Open the level tester →</a>
+  <a class="go" style="background:transparent;color:#f4efdc;border:1px solid rgba(244,239,220,.5)" href="../">How the tester works →</a>
+</div></header>
+
+<main>
+<nav class="toc"><b>On this page</b><ol>
+  <li><a href="#new">What changed in the tester (Dec 13)</a></li>
+  <li><a href="#shape">How these levels are built</a></li>
+  <li><a href="#levels">The twenty levels</a></li>
+  <li><a href="#units">Who you'll meet</a></li>
+  <li><a href="#ask">What we'd like from you</a></li>
+  <li><a href="#send">Sending your levels</a></li>
+</ol></nav>
+
+<section id="new">
+<h2>What changed in the tester (Dec 13)</h2>
+<p class="lead">The campaign no longer multiplies enemy health and group sizes by level. Instead <b>every enemy unit has a level</b>, the same scale as your own units: a level-40 tan rifleman has the health and hits of your rifleman at rank 40.</p>
+<ul>
+  <li><b>Every level starts on a preset.</b> It is a straight line from enemy level 0 on level 1 to 140 on level 300. For your stretch that is <b>37 on level 81 up to 46 on level 100</b>. Open the <b>Enemy LVL</b> panel in the left box and you will see <b>LEVEL 39 (preset)</b> or similar. Nothing is tuned yet; the preset is only the starting line.</li>
+  <li><b>Your job is to find the number.</b> Play the level on its preset, then move the slider until the level feels right for a player at this point in the campaign. The slider runs 0–140. <b>PRESET</b> puts a level back on its line. Only numbers you change are exported.</li>
+  <li><b>Bosses do not take a level.</b> The Giant, Tin Rex, Runaway Piggy Bank, Robo-Sarge and Their Sarge keep their own health and hits. In the Enemy LVL panel you can type a boss's HP and hit damage directly if a fight needs it.</li>
+  <li><b>NEW PVE</b> (bottom bar) is on by default and should stay on. Off shows the old live game with its multipliers, for comparison only.</li>
+  <li><b>UNITS</b> (bottom bar) sets your own army's rank. Enemy level and your units' rank are the same scale, so <b>= UNITS</b> in the Enemy LVL panel gives an even fight; a player who is a little under-ranked here is the normal case.</li>
+  <li><b>BUFFS</b> stays on AUTO: it gives you only the favor, soul and level-100 bonuses a real player would have at your UNITS rank.</li>
+</ul>
+<div class="note">Everything else from the guide still applies: waves, formations, obstacles, the Level panel (toy box HP, star challenges, tide, map background, night) and Export. Every change restarts the level so you see it as it plays.</div>
+</section>
+
+<section id="shape">
+<h2>How these levels are built</h2>
+<p class="lead">Every level runs <b>seven waves</b> with <b>tan riflemen as the backbone</b>. On top of them each level layers one or two things: a crawler swarm, a column of V1 tanks or jeeps, snipers, mortars or machine gunners. Most levels close with a <b>boss in wave 7</b>.</p>
+<ul>
+  <li>Troop counts swing a lot: 54 enemies on level 81, 195 on level 98. Under the new PVE a count is a count; nothing scales it any more.</li>
+  <li>Vehicles are everywhere: eleven of the twenty levels field 15 or more V1 tanks, and 91 sends 36 jeeps. At enemy level 40 a V1 tank plays as the player's tank with 3 plates (77 HP); at 46, 4 plates (97 HP) — check whether these columns are a wall or a pushover.</li>
+  <li>Every level is daylight. Maps: mostly grass; 87 is the rooftop, 88 and 96 are sand, 89 is snow. Thirteen levels have a river.</li>
+  <li>The tan toy box has 624 HP on level 81, rising to 715 on level 100.</li>
+  <li>No tide runs on 81–100 in the live game (the tide covers 1–25 and 101–170). You can turn it on in the Level panel if a level needs pressure.</li>
+  <li>No hand-tuning exists for 81–100. These levels play straight off the preset and the wave builder.</li>
+</ul>
+</section>
+
+<section id="levels">
+<h2>The twenty levels</h2>
+<p>Preset = the enemy level the tester starts the level on. Counts are every tan unit across the seven waves.</p>
+<div class="tbl"><table>
+<tr><th>Lvl</th><th>Preset</th><th>Name</th><th>Map</th><th>Layered on the riflemen</th><th>Notes</th></tr>
+<tr><td>81</td><td>37</td><td>The Gauntlet</td><td>Grass · river</td><td>47 riflemen, 2 jeeps, bazookas</td><td><span class="tag boss">Boss</span> wave 7: Tin Rex + a Giant</td></tr>
+<tr><td>82</td><td>38</td><td>The Firing Range</td><td>Grass · river</td><td>38 riflemen, 15 V1 tanks, 10 crawlers</td><td>Tank column across the river</td></tr>
+<tr><td>83</td><td>38</td><td>The Heavyweights</td><td>Grass</td><td>64 riflemen, 15 V1 tanks, 7 snipers</td><td>Open field, 90 enemies</td></tr>
+<tr><td>84</td><td>39</td><td>The Iron Parade</td><td>Grass · rocks</td><td>66 riflemen, 4 V1 tanks, 2 jeeps</td><td><span class="tag boss">Boss</span> wave 7: the Giant (The Big Shot) + a Piggy Bank</td></tr>
+<tr><td>85</td><td>39</td><td>Push Comes To Shove</td><td>Grass · river · rocks</td><td>93 riflemen, 14 crawlers, 5 machine gunners</td><td><span class="tag boss">Boss</span> Piggy Banks in waves 3 and 7 · 117 enemies</td></tr>
+<tr><td>86</td><td>40</td><td>Piggy's Shortcut</td><td>Grass · river</td><td>30 riflemen, 20 crawlers, 15 V1 tanks</td><td>Crawler swarm plus tanks</td></tr>
+<tr><td>87</td><td>40</td><td>The Top Brass</td><td>Rooftop · river</td><td>53 riflemen, 3 jeeps</td><td><span class="tag boss">Boss</span> wave 7: Piggy Bank + Tin Rex</td></tr>
+<tr><td>88</td><td>41</td><td>The Long Siege</td><td>Sand · rocks</td><td>57 riflemen</td><td><span class="tag boss">Boss</span> wave 7: Their Sarge (The Old Guard) with a tan commander</td></tr>
+<tr><td>89</td><td>41</td><td>The Home Stretch</td><td>Snow · river · rocks</td><td>56 riflemen, 7 jeeps, 2 snipers</td><td>Jeep rushes</td></tr>
+<tr><td>90</td><td>42</td><td>Squeeze Play</td><td>Grass</td><td>86 riflemen, 16 V1 tanks, 7 mortars, 9 crawlers</td><td><span class="tag boss">Boss</span> wave 7: Robo-Sarge 3000 · 121 enemies</td></tr>
+<tr><td>91</td><td>42</td><td>Grinding Gears</td><td>Grass · river</td><td>92 riflemen, <b>36 jeeps</b>, 14 crawlers</td><td>The jeep level · 142 enemies</td></tr>
+<tr><td>92</td><td>43</td><td>Giants At The Gates</td><td>Grass · rocks</td><td>37 riflemen, 15 V1 tanks, 10 crawlers</td><td>Giant Piggy in wave 5</td></tr>
+<tr><td>93</td><td>43</td><td>No Rest For The Green</td><td>Grass · river · rocks</td><td>51 riflemen, 2 mortars, 2 jeeps</td><td><span class="tag boss">Boss</span> wave 7: the Giant + a Piggy Bank</td></tr>
+<tr><td>94</td><td>44</td><td>The Proving Ground</td><td>Grass · river</td><td>35 riflemen, 15 V1 tanks, 10 crawlers, 2 snipers</td><td>Tanks and crawlers across the river</td></tr>
+<tr><td>95</td><td>44</td><td>Hog Wild</td><td>Grass · river</td><td>113 riflemen, 18 crawlers, 6 machine gunners</td><td><span class="tag boss">Boss</span> wave 7 "The Monster Parade": Giant Piggy, Giant, Piggy Bank and Tin Rex together · 142 enemies</td></tr>
+<tr><td>96</td><td>44</td><td>Iron In The Shallows</td><td>Sand · rocks</td><td>49 riflemen, 4 V1 tanks, 2 jeeps, 2 snipers, bazookas</td><td><span class="tag boss">Boss</span> wave 7: Piggy Bank + Tin Rex</td></tr>
+<tr><td>97</td><td>45</td><td>The Kitchen Sink</td><td>Grass · river · rocks</td><td>53 riflemen, 7 jeeps, 5 machine gunners, 2 mortars, 2 snipers</td><td>A little of everything</td></tr>
+<tr><td>98</td><td>45</td><td>Rex At The Door</td><td>Grass · river</td><td>116 riflemen, <b>36 V1 tanks</b>, 15 jeeps, 10 mortars, 13 crawlers, bazookas</td><td>The biggest level in the stretch: <b>195 enemies</b>, no boss</td></tr>
+<tr><td>99</td><td>46</td><td>The Last Stand</td><td>Grass · river · rocks</td><td>133 riflemen, 21 V1 tanks, 10 crawlers, bazookas</td><td><span class="tag boss">Boss</span> wave 7: Tin Rex + a Giant · 173 enemies</td></tr>
+<tr><td>100</td><td>46</td><td>Chapter 1 finale</td><td>Grass · rocks</td><td>114 riflemen, 31 V1 tanks, 12 crawlers</td><td><span class="tag boss">Boss</span> Their Sarge attacks in wave 5, then wave 7: Their Sarge again with Tin Rex, a Giant and a Piggy Bank · 164 enemies</td></tr>
+</table></div>
+</section>
+
+<section id="units">
+<h2>Who you'll meet</h2>
+<div class="tbl"><table>
+<tr><th>Unit</th><th>What it does · how the level affects it</th></tr>
+<tr><td>Riflemen</td><td>The backbone of every wave. Take the enemy level directly: 18 HP at level 37, 22 HP from 40 to 46 (health steps every ten levels).</td></tr>
+<tr><td>Crawlers</td><td>Prone machine gunners that creep in scattered. Take the level as a machine gunner.</td></tr>
+<tr><td>Snipers, mortars, machine gunners, bazookas, grenadiers</td><td>Take the level as their green counterpart (snipers as Sarge's sniper rifle). Bazooka and grenadier hits stay knockdowns, as in the game.</td></tr>
+<tr><td>V1 tanks and jeeps</td><td>Take the level as plates on the player's garage machine: level 40 = 3 plates (V1 tank 77 HP, jeep 20), level 46 = 4 plates (97 HP). Their attacks are knockdowns; the level sets their health.</td></tr>
+<tr><td>Giant · Tin Rex · Runaway Piggy Bank · Giant Piggy · Robo-Sarge 3000 · Their Sarge</td><td>Bosses. No level — they keep their own numbers. Type HP and a hit in the Enemy LVL panel if a boss fight needs changing.</td></tr>
+</table></div>
+</section>
+
+<section id="ask">
+<h2>What we'd like from you</h2>
+<ul class="ask">
+  <li><b>Set your army first.</b> Put UNITS where a player would be at levels 81–100. If you are unsure, start at the level's preset (37–46): that is an even fight on paper.</li>
+  <li><b>Find each level's enemy level.</b> Play it on the preset, then move the slider. We want a number for all twenty, even when the answer is "the preset is right". If a level only needs the slider, that is a complete note.</li>
+  <li><b>Watch the vehicle columns.</b> 82, 83, 86, 90, 92, 94, 98, 99 and 100 send 15–36 V1 tanks; 91 sends 36 jeeps. Under the new PVE these used to be ten times tougher. Tell us if they melt or if they roll over the box.</li>
+  <li><b>Judge the bosses on their own numbers.</b> Bosses are not leveled, so a Giant on level 84 is the same Giant as on level 93. Say whether the wave-7 fights land, and type HP/hit changes if they do not.</li>
+  <li><b>Check the pacing of the big ones.</b> 85, 90, 91, 95, 98, 99 and 100 send 117–195 enemies in seven waves. Is that a climax or a grind? Cutting counts, changing formations or adding a wave gap are all yours to try.</li>
+  <li><b>Play 100 as a chapter finale.</b> Their Sarge twice, with the chapter's whole monster cast behind him. It should feel like the end of Chapter 1.</li>
+  <li><b>Redesign anything you like.</b> Waves, formations, counts, timing, obstacles, star challenges, the tide, night, map background. The guide explains every control.</li>
+</ul>
+<div class="note">If something feels broken rather than badly tuned, say which level and wave, what you expected, and what happened. A screenshot helps.</div>
+</section>
+
+<section id="send">
+<h2>Sending your levels</h2>
+<p>Start any level so the left box shows, click <b>Export</b>, type your name, tick the levels you changed and <b>Download file</b>. One file carries every changed level, enemy levels included. Send it to Skylar. Your changes live only in the browser you made them in, so use the same browser on the same computer every time, and export often as a backup.</p>
+<p>Full instructions, including every control and formation: <a href="../">the GVT Level Tester Guide</a>. Real footage of every formation: <a href="../formations/">the enemy formations page</a>.</p>
+</section>
+</main>
+<footer>Green vs. Tan · levels 81–100 brief · read from the tester's game copy, build 38.33 · December 13, 2026</footer>
+</body>
+</html>
