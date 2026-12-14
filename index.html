@@ -105,11 +105,12 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-s
 <tr><td>Bottom bar: SARGE, LAB</td><td>Your Sarge loadout and Floop's Lab upgrades, to test with different armies</td></tr>
 <tr><td>Bottom bar: TUNING</td><td>Shows which balance numbers the page plays. Nothing to change</td></tr>
 <tr><td>Top strip (TAP-DRAG)</td><td>Drag any of your units onto the field to play the level</td></tr>
-<tr><td>Top right: Pause</td><td>Pause the fight while you look at things</td></tr>
-<tr><td>Left box</td><td>Waves, Export, Enemy LVL and Level, explained below</td></tr>
-<tr><td>Bottom left: OBSTACLES</td><td>Crates, boulders, sandbags, ponds and pits to place on the map</td></tr>
+<tr><td>Top right: Pause</td><td>Freeze the fight while you look at things or change settings. <b>Changes made while paused do not restart the level one by one</b>: the button reads <b>Resume · restart</b>, and the level restarts once, with all of them, when you resume</td></tr>
+<tr><td>Left box</td><td>Waves, Export, Enemy LVL and Level, explained below. The <b>▴</b> at the right of its header folds all three panels away; each opens again from its own button</td></tr>
+<tr><td>Bottom left: OBSTACLES</td><td>Crates, boulders, sandbags, ponds and pits to place on the map. Click the OBSTACLES label to fold the strip away and again to open it</td></tr>
 </table></div>
 <p>The left box and the obstacle strip only show while a level is being played.</p>
+<p class="warn"><b>When you win or lose</b> (Dec 13), the tester does not go to the result screen. The fight freezes where it ended and a card in the middle offers <b>Restart level</b>, <b>Next level</b> or the game's own result screen. Levels also start without the "LEVEL n" banner and its start sound, so a restart is quiet and quick.</p>
 </section>
 
 <section id="waves">
@@ -117,14 +118,18 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-s
 <p>Click <b>Waves</b> in the left box to see every wave of the level and the enemy groups in each one.</p>
 <ol>
   <li>Each group shows its unit, its formation, its count and buttons: <b>− / +</b> change how many, <b>×</b> removes the group.</li>
-  <li><b>+ unit</b> under a wave adds a new group of that unit (3 of them, spread out). Change the count and formation after.</li>
+  <li><b>+ unit</b> under a wave adds a new group. The list has four parts: <b>Men</b> (riflemen to spies and the sweeper), <b>Machines</b> (Jeep, <b>V2 Jeep</b>, V2 Tank, V3 Tank), <b>Air</b> (<b>Dogfighter V1</b> and <b>Dogfighter V2</b>) and <b>Bosses</b>: every boss the campaign fields, named, with the first level it appears on. A group of men or machines comes in as 3, spread out; change the count and formation after.</li>
+  <li><b>Dogfighters fly their own pattern.</b> A Dogfighter V1 or V2 group shows "✈ in flight" instead of a formation and cannot be given one: any other formation would leave them on the ground. They come in from the right, circle the field and strafe your men.</li>
+  <li><b>Bosses</b> arrive as the game fields them, with their own name plate and health bar. To change a boss's health or hit, use the <b>Typed in</b> boxes under Enemy LVL (see below).</li>
+  <li><b>Crawlers are gone</b> (Dec 13): Wyatt removed them from the campaign. Any crawler still in a wave is replaced by a machine gunner when the level loads, and the picker no longer offers them.</li>
   <li>The <b>formation</b> dropdown on a group sets the shape they march in (see the table below).</li>
   <li><b>⚙</b> on a group opens two more settings: <b>from</b> = the side they come in on (right, right top, right bottom, top, bottom) and <b>at</b> = how many seconds into the wave they arrive.</li>
   <li><b>Removed from the picker (Dec 13):</b> Creep, Wedge, Guerrilla and Spout did not work as formations. A level that already uses one still shows it under <b>Boss &amp; special</b> and plays as before; pick another shape to change it.</li>
   <li><b>⛓</b> on a group (every group but the first in a wave) makes it <b>march in the same formation as the group above</b>, so different units can share one shape. The joined group shows "↳ with above" and takes the group above's shape, side and start time. Seats fill front first in list order: the group higher in the list takes the front seats. Only Column, Line, Push, Redcoat rows, Vee, Crescent, Creep and Pincer can take other groups; under any other shape the panel says the group marches on its own. A mixed block marches at its slowest man's pace. <a href="formations/#mix">See it in action</a>.</li>
   <li><b>Copy</b> on a wave adds a copy of it right after. <b>Delete</b> removes the whole wave (click it twice). <b>+ New wave</b> at the bottom adds a last wave of 6 riflemen in a line for you to change.</li>
+  <li><b>💬 Sarge's line</b> (Dec 13): on waves where Sarge already says something as the wave starts — a boss wave's line, the final wave's line, the opening line on levels that have one — a 💬 button opens that line for editing, prefilled with the game's own words. Change the text and press Enter or click away; <b>Silence</b> makes him say nothing there; <b>Game's</b> puts his original line back. Waves where Sarge has no line of his own have no 💬: the tester edits his existing lines, it does not add new ones.</li>
 </ol>
-<p><b>Every change restarts the level</b> about a second after your last click, so it plays from wave 1 with your change. Several quick clicks in a row give one restart. This goes for the Waves, Enemy LVL and Level panels; obstacles are the exception and appear the moment you place them.</p>
+<p><b>Every change restarts the level</b> about a second after your last click, so it plays from wave 1 with your change. Several quick clicks in a row give one restart. This goes for the Waves, Enemy LVL and Level panels; obstacles are the exception and appear the moment you place them. <b>While the game is paused</b>, nothing restarts: make all your changes, then Resume for one restart.</p>
 </section>
 
 <section id="formations">
@@ -150,13 +155,14 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-s
 
 <section id="obstacles">
 <h2>Obstacles and enemy level</h2>
-<p><b>Obstacles</b> (strip at the bottom left): drag Crate, Boulder, Sandbag, Pond, Tan Pit or Empty Pit onto the map. A plain click drops one somewhere on the field. Drag a placed obstacle to move it. <b>Erase</b> lets you click obstacles away one at a time (click Erase again to stop); <b>Clear</b> removes every obstacle you added. Only obstacles you add can be moved or erased: the level's own rocks stay.</p>
+<p><b>Obstacles</b> (strip at the bottom left): drag Crate, Boulder, Sandbag, Pond, Tan Pit or Empty Pit onto the map. A plain click drops one somewhere on the field. Drag a placed obstacle to move it. <b>Erase</b> lets you click obstacles away one at a time (click Erase again to stop), <b>the level's own rocks, ponds and pits included</b> (Dec 13): an erased one stays erased with your changes to that level and goes into your Export. <b>Clear</b> removes every obstacle you added. Only obstacles you add can be moved. Click the OBSTACLES label to fold the strip away.</p>
 <p><b>Enemy LVL</b> (left box) sets how tough the tan army is:</p>
 <ul>
   <li><b>Every campaign level starts on a preset</b> (12/13): a straight line from enemy level 0 on level 1 to 140 on level 300 (level 180 → 84). The panel shows it as <b>LEVEL 84 (preset)</b>. Play the level, judge whether that enemy level fits, and move the slider if not — only a number you set is exported.</li>
   <li>The slider (0–140) gives the enemy soldiers the stats of that level. Up to 100 it is the player's own unit at that rank; past 100 each curve keeps climbing at its 90→100 pace (a rifleman: 45 HP at 100, 61 at 140; tanks keep adding plates). <b>− 5 / + 5</b> nudge it, <b>= UNITS</b> matches your own units' level, <b>PRESET</b> puts the level back on its preset (<b>OFF</b> = the level's own numbers, only where there is no preset: parks, or NEW PVE off).</li>
   <li>Parks have no preset. With <b>NEW PVE</b> off (bottom bar) there is no preset either, and the panel shows the level the enemies already play at (≈).</li>
-  <li>Below the slider you can set a different level per enemy kind. The giant and bosses can't take a level: type their HP and hit damage instead.</li>
+  <li>Below the slider you can set a different level per enemy kind (the V2 Jeep and both Dogfighters included). The giant and bosses can't take a level: type their HP and hit damage in the <b>Typed in</b> boxes instead. Every boss you add from the + unit list appears there.</li>
+  <li><b>The tide's drop-ins fight</b> (Dec 13): men the tide drops behind their toy box now hold their ground and shoot while one of your units is in range, and turn back toward a unit behind them, instead of marching straight past your army.</li>
 </ul>
 </section>
 
@@ -189,7 +195,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-s
 <ol>
   <li>Start any level so the left box shows, then click <b>Export</b>. The number on it is how many levels you changed.</li>
   <li>Type <b>your name</b> in the box. It goes into the file name and tells us who made it.</li>
-  <li>Tick the levels to send (<b>All</b> / <b>None</b> help). Each row lists what changed, e.g. "6 waves, 140 enemies · toy box 900 HP · tide ON".</li>
+  <li>Tick the levels to send (<b>All</b> / <b>None</b> help). Each row lists what changed, e.g. "6 waves, 140 enemies · toy box 900 HP · tide ON · 2 of the level's obstacles erased · Sarge's line on wave 7".</li>
   <li>Click <b>Download file</b>. It saves a file named like <code>gvt-levels-yourname-212-to-230-20261212-1530.json</code>.</li>
   <li>Send that file to Skylar. If downloading is awkward, <b>Copy</b> puts the same thing on your clipboard to paste into a message.</li>
 </ol>
@@ -203,9 +209,10 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-s
   <li><b>Leaving a level saves it.</b> Changes are stored as you make them, per level; going to another level or reloading keeps them.</li>
   <li><b>Save level and Import are ours.</b> Those buttons exist only on our own computers: they write levels into the game file. Your copy has Export only, which is all you need.</li>
   <li><b>What happens next:</b> we load your file in our tester, play the levels, and pick which ones go into the game. Nothing reaches the real game until then.</li>
+  <li><b>A green spy on levels 251–255</b> is not a mistake: the game turns the Turncoats there into tan spies in disguise, drawn in your green until a unit gets close, hits one, or one walks behind your line.</li>
 </ul>
 </section>
 </main>
-<footer>Green vs. Tan level tester guide · updated December 12, 2026</footer>
+<footer>Green vs. Tan level tester guide · updated December 13, 2026</footer>
 </body>
 </html>
