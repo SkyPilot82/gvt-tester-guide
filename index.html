@@ -69,6 +69,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-s
   <a class="go" href="https://skypilot82.github.io/lt-b43d026d0e3499b8/">Open the level tester →</a>
   <p style="margin-top:12px;font-size:14px">Assigned levels 81–100? <a href="levels-81-100/" style="color:#f4efdc">Read the brief for the end of Chapter 1 →</a> &nbsp;·&nbsp; <a href="levels-281-300/" style="color:#f4efdc;opacity:.8">281–300 brief</a></p>
   <p style="margin-top:6px;font-size:14px">Checking how the tan army marches in? <a href="formations/" style="color:#f4efdc">See what every enemy formation should look like →</a></p>
+  <p style="margin-top:6px;font-size:14px">Balancing a park or a raid? <a href="park-stats/" style="color:#f4efdc">Every park level and raid tier: the numbers live gives each enemy →</a></p>
 </div></header>
 <main>
 <nav class="toc"><b>On this page</b><ol>
@@ -98,7 +99,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-s
 <p>Pick a level in the bar along the bottom of the screen, then use the box on the left to change it.</p>
 <div class="tbl"><table>
 <tr><th>Where</th><th>What it does</th></tr>
-<tr><td>Bottom bar: Campaign 1–300 dropdown</td><td>Choose the campaign or a park</td></tr>
+<tr><td>Bottom bar: Campaign 1–300 dropdown</td><td>Choose the campaign, a park, or a raid (<b>Sky Fortress</b> and <b>Ice Caves</b> by difficulty tier: the number box is the tier, 1 EASY to 4 MEGA)</td></tr>
 <tr><td>Bottom bar: LVL box + Go</td><td>Type a level number and press Go; ‹ › step to the previous / next level</td></tr>
 <tr><td>Bottom bar: UNITS − 60 + AUTO</td><td>The level of all your units, heroes and Sarge weapons. On <b>AUTO</b> (the default) it follows the campaign level you open — a straight line from 0 on level 1 to 100 on level 300 (level 81 → 27, level 180 → 60), the same line the enemy preset uses up to 100, so on level 1 both sides start at 0 — so each level is tested at about the rank a player has there. <b>− / +</b> move it one level at a time, for the level you are on only (the button shows <b>HAND</b>); the next level you open goes back to its preset, or tap HAND to go back now. Parks have no preset</td></tr>
 <tr><td>Bottom bar: BUFFS</td><td>Extra bonuses a player earns later: the <b>favor</b> and <b>soul</b> on the rifleman, a <b>level-100 pick</b> on each unit, the <b>maxed garage</b> (8 plates and an engine on every machine) and the seeded Lab parts. On <b>AUTO</b> (the default) you only get what a real player at your UNITS level would have: garage plates = level × 8 ÷ 100 (exactly what an enemy machine of that level has), engines only at 100, the level-100 pick only at 100, favor past campaign level 200, soul past 90; the seeded Lab parts are switched off once, then the Lab panel is yours. <b>ON</b> = everything, the maxed save. <b>OFF</b> = none. A green unit at the same level as its tan twin now has exactly the same HP and hits; the tan man reaches 98% of the green one</td></tr>
@@ -156,7 +157,8 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-s
 <section id="obstacles">
 <h2>Obstacles and enemy level</h2>
 <p><b>Obstacles</b> (strip at the bottom left): drag Crate, Boulder, Sandbag, Pond, Tan Pit or Empty Pit onto the map. A plain click drops one somewhere on the field. Drag a placed obstacle to move it. <b>Erase</b> lets you click obstacles away one at a time (click Erase again to stop), <b>the level's own rocks, ponds and pits included</b> (Dec 13): an erased one stays erased with your changes to that level and goes into your Export. <b>Clear</b> removes every obstacle you added. Only obstacles you add can be moved. Click the OBSTACLES label to fold the strip away.</p>
-<p><b>Enemy LVL</b> (left box) sets how tough the tan army is:</p>
+<p class="warn"><b>Parks and raids (Dec 13): the Units panel.</b> On a park level or a raid tier the Enemy LVL button reads <b>Units</b> and lists every enemy on that level with <b>live's own numbers in grey</b>: health after the level's scaling, speed, range, seconds between shots, and the hit. Type a number to change it for that level; blank = live's; <b>⋯</b> shows the unit's other numbers (burst, aim time, splash, slow…) and a <b>Live's</b> button to clear your changes. A typed hit lands as that many HP, knockdowns included. These changes travel with the level in your Export. The campaign (levels 1–300) is unchanged and keeps the enemy-level slider below.</p>
+<p><b>Enemy LVL</b> (left box, campaign levels) sets how tough the tan army is:</p>
 <ul>
   <li><b>Every campaign level starts on a preset</b> (12/13): a straight line from enemy level 0 on level 1 to 140 on level 300 (level 180 → 84). The panel shows it as <b>LEVEL 84 (preset)</b>. Play the level, judge whether that enemy level fits, and move the slider if not — only a number you set is exported.</li>
   <li>The slider (0–140) gives the enemy soldiers the stats of that level. Up to 100 it is the player's own unit at that rank; past 100 each curve keeps climbing at its 90→100 pace (a rifleman: 45 HP at 100, 61 at 140; tanks keep adding plates). <b>− 5 / + 5</b> nudge it, <b>= UNITS</b> matches your own units' level, <b>PRESET</b> puts the level back on its preset (<b>OFF</b> = the level's own numbers, only where there is no preset: parks, or NEW PVE off).</li>
